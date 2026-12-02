@@ -1,0 +1,15 @@
+# Only the site goes to Vercel. Keep private and heavy folders out.
+docs/
+.agents/
+.augment/
+.kiro/
+.claude/
+.mcp.json
+skills-lock.json
+.next/
+node_modules/
+tsconfig.tsbuildinfo
+.env*
+*.pem
+# Note: public/fonts/ is git-ignored (licence) but deliberately NOT listed
+# here, so CLI deploys from this Mac include the brand fonts.

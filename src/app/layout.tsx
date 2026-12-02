@@ -3,8 +3,6 @@ import "./globals.css";
 import { AppProvider } from "@/context/AppContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { AgentationDevOnly } from "@/components/AgentationDevOnly";
-import { CSSStudioDevOnly } from "@/components/CSSStudioDevOnly";
 
 export const metadata: Metadata = {
   title: {
@@ -19,11 +17,16 @@ export const viewport: Viewport = {
   themeColor: "#FBF8F4",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Dev-only tools (Agentation, CSS Studio). The import sits behind the
+  // NODE_ENV check, so production builds never reference them.
+  const DevTools =
+    process.env.NODE_ENV === "development" ? (await import("@/components/DevTools")).default : null;
+
   return (
     <html lang="en-NG" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-paper text-ink font-sans">
@@ -33,8 +36,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
-          <AgentationDevOnly />
-          <CSSStudioDevOnly />
+          {DevTools && <DevTools />}
         </AppProvider>
       </body>
     </html>
