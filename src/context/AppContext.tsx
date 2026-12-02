@@ -3,14 +3,28 @@
 import React, { createContext, useContext, useState, useCallback, useMemo, useEffect, ReactNode } from 'react';
 
 // ─── Fit Profile Types ───────────────────────────────────────────────────────
+// Filled by the fit quiz on /fit-quiz (questions and sizing in
+// src/data/fit-quiz.ts). Our own quiz is the stand-in for a sizing partner,
+// so the profile lives in this browser only.
+
+export type FitCategory = 'Blazers' | 'Trousers' | 'Blouses' | 'Dresses';
 
 export interface FitProfile {
+  /** The headline size ("Your size: M"). Pages show it as "your size". */
   baseSize: string | null;
+  /** Trousers size. */
   bottomSize: string | null;
   height: string | null;
   fitPreference: 'fitted' | 'regular' | 'relaxed' | null;
+  /** Where she needs room (quiz question 6). */
   problemAreas: string[];
   styleContext: string | null;
+  /** Size for each category; use sizeForProduct() from src/data/fit-quiz.ts. */
+  sizes: Partial<Record<FitCategory, string>>;
+  /** Raw quiz answers by question id, so a retake starts from them. */
+  answers: Record<string, string>;
+  /** When the quiz was last finished (ISO time). */
+  completedAt: string | null;
   isComplete: boolean;
 }
 
@@ -21,6 +35,9 @@ const defaultFitProfile: FitProfile = {
   fitPreference: null,
   problemAreas: [],
   styleContext: null,
+  sizes: {},
+  answers: {},
+  completedAt: null,
   isComplete: false,
 };
 
@@ -35,10 +52,6 @@ export interface CartItem {
   image: string;
   quantity: number;
 }
-
-// ─── Wishlist ────────────────────────────────────────────────────────────────
-
-type WishlistSet = string[];
 
 // ─── localStorage helpers ────────────────────────────────────────────────────
 
@@ -81,6 +94,7 @@ interface AppContextValue {
   addToCart: (item: Omit<CartItem, 'quantity'>) => void;
   removeFromCart: (id: string, size: string) => void;
   updateQuantity: (id: string, size: string, quantity: number) => void;
+  changeCartItemSize: (id: string, from: string, to: string, maxQuantity?: number) => void;
   clearCart: () => void;
   cartTotal: number;
   cartCount: number;
@@ -88,14 +102,16 @@ interface AppContextValue {
   // Wishlist
   wishlist: Set<string>;
   toggleWishlist: (productId: string) => void;
+  clearWishlist: () => void;
   isWishlisted: (productId: string) => boolean;
 
-  // Quiz
-  quizStep: number;
-  setQuizStep: React.Dispatch<React.SetStateAction<number>>;
-  isQuizOpen: boolean;
-  openQuiz: () => void;
-  closeQuiz: () => void;
+  // Bag (the slide-out panel, Figma "11 · Bag"). Any page can open it,
+  // e.g. after Add to bag.
+  isBagOpen: boolean;
+  /** True once the bag, saved list and fit profile have loaded from the browser. Until then, empty means "still loading". */
+  hydrated: boolean;
+  openBag: () => void;
+  closeBag: () => void;
 }
 
 // ─── Context ─────────────────────────────────────────────────────────────────
@@ -112,15 +128,23 @@ export function AppProvider({ children }: AppProviderProps) {
   // ── Fit Profile State (persisted) ─────────────────────────────────────────
 
   const [fitProfile, setFitProfile] = useState<FitProfile>(defaultFitProfile);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [wishlistState, setWishlistState] = useState<Set<string>>(new Set());
   const [hydrated, setHydrated] = useState(false);
 
-  // Hydrate from localStorage on mount
+  // Hydrate from localStorage on mount. This has to run after the first
+  // render (storage only exists in the browser, and reading it during render
+  // would make the server and client HTML differ), so setting state here is
+  // the intended one-off sync, not a cascade.
   useEffect(() => {
-    setFitProfile(loadFromStorage(STORAGE_KEYS.fitProfile, defaultFitProfile));
+    /* eslint-disable react-hooks/set-state-in-effect */
+    // Older saved profiles lack the newer fields: fill them from the defaults.
+    setFitProfile({ ...defaultFitProfile, ...loadFromStorage<Partial<FitProfile>>(STORAGE_KEYS.fitProfile, {}) });
     setCartItems(loadFromStorage(STORAGE_KEYS.cart, []));
     const storedWishlist = loadFromStorage<string[]>(STORAGE_KEYS.wishlist, []);
     setWishlistState(new Set(storedWishlist));
     setHydrated(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
   // Persist fit profile
@@ -131,23 +155,25 @@ export function AppProvider({ children }: AppProviderProps) {
   const updateFitProfile = useCallback((updates: Partial<FitProfile>) => {
     setFitProfile((prev) => {
       const next = { ...prev, ...updates };
+      // Complete once the quiz has given a size for tops and trousers.
       next.isComplete =
         next.baseSize !== null &&
         next.bottomSize !== null &&
-        next.height !== null &&
-        next.fitPreference !== null &&
-        next.styleContext !== null;
+        next.fitPreference !== null;
       return next;
     });
   }, []);
 
   const resetFitProfile = useCallback(() => {
     setFitProfile(defaultFitProfile);
+    // The quiz's "carry on from question N" marker goes too.
+    try {
+      sessionStorage.removeItem('yafe_fit_quiz_question');
+    } catch {}
   }, []);
 
   // ── Cart State (persisted, starts empty) ──────────────────────────────────
 
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
 
   // Persist cart
   useEffect(() => {
@@ -184,6 +210,22 @@ export function AppProvider({ children }: AppProviderProps) {
     );
   }, []);
 
+  /** Change a line's size where it stands. If the bag already holds that
+   *  size, the two lines merge into this one's place (quantity capped). */
+  const changeCartItemSize = useCallback((id: string, from: string, to: string, maxQuantity = 10) => {
+    if (from === to) return;
+    setCartItems((prev) => {
+      const other = prev.find((ci) => ci.id === id && ci.size === to);
+      return prev
+        .filter((ci) => !(ci.id === id && ci.size === to))
+        .map((ci) =>
+          ci.id === id && ci.size === from
+            ? { ...ci, size: to, quantity: Math.min(maxQuantity, ci.quantity + (other?.quantity ?? 0)) }
+            : ci
+        );
+    });
+  }, []);
+
   const clearCart = useCallback(() => {
     setCartItems([]);
   }, []);
@@ -200,12 +242,15 @@ export function AppProvider({ children }: AppProviderProps) {
 
   // ── Wishlist State (persisted, starts empty) ──────────────────────────────
 
-  const [wishlistState, setWishlistState] = useState<Set<string>>(new Set());
 
   // Persist wishlist
   useEffect(() => {
     if (hydrated) saveToStorage(STORAGE_KEYS.wishlist, Array.from(wishlistState));
   }, [wishlistState, hydrated]);
+
+  const clearWishlist = useCallback(() => {
+    setWishlistState(new Set());
+  }, []);
 
   const toggleWishlist = useCallback((productId: string) => {
     setWishlistState((prev) => {
@@ -223,19 +268,11 @@ export function AppProvider({ children }: AppProviderProps) {
     return wishlistState.has(productId);
   }, [wishlistState]);
 
-  // ── Quiz State ───────────────────────────────────────────────────────────
+  // ── Bag panel ────────────────────────────────────────────────────────────
 
-  const [quizStep, setQuizStep] = useState<number>(0);
-  const [isQuizOpen, setIsQuizOpen] = useState<boolean>(false);
-
-  const openQuiz = useCallback(() => {
-    setQuizStep(0);
-    setIsQuizOpen(true);
-  }, []);
-
-  const closeQuiz = useCallback(() => {
-    setIsQuizOpen(false);
-  }, []);
+  const [isBagOpen, setIsBagOpen] = useState<boolean>(false);
+  const openBag = useCallback(() => setIsBagOpen(true), []);
+  const closeBag = useCallback(() => setIsBagOpen(false), []);
 
   // ── Memoized Context Value ───────────────────────────────────────────────
 
@@ -249,17 +286,18 @@ export function AppProvider({ children }: AppProviderProps) {
       addToCart,
       removeFromCart,
       updateQuantity,
+      changeCartItemSize,
       clearCart,
       cartTotal,
       cartCount,
       wishlist: wishlistState,
       toggleWishlist,
+      clearWishlist,
       isWishlisted,
-      quizStep,
-      setQuizStep,
-      isQuizOpen,
-      openQuiz,
-      closeQuiz,
+      isBagOpen,
+      hydrated,
+      openBag,
+      closeBag,
     }),
     [
       fitProfile,
@@ -269,16 +307,18 @@ export function AppProvider({ children }: AppProviderProps) {
       addToCart,
       removeFromCart,
       updateQuantity,
+      changeCartItemSize,
       clearCart,
       cartTotal,
       cartCount,
       wishlistState,
       toggleWishlist,
+      clearWishlist,
       isWishlisted,
-      quizStep,
-      isQuizOpen,
-      openQuiz,
-      closeQuiz,
+      isBagOpen,
+      hydrated,
+      openBag,
+      closeBag,
     ]
   );
 

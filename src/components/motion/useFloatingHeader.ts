@@ -32,12 +32,16 @@ type Refs = {
   header: RefObject<HTMLElement | null>;
   bg: RefObject<HTMLDivElement | null>;
   nav: RefObject<HTMLElement | null>;
+  /** Optional item before the logo (the phone menu button). */
+  lead?: RefObject<HTMLElement | null>;
   logo: RefObject<HTMLElement | null>;
   links: RefObject<(HTMLElement | null)[]>;
   cta: RefObject<HTMLElement | null>;
 };
 
-export function useFloatingHeader(refs: Refs, { threshold = 80, duration = 0.42, offset = 12 } = {}) {
+/** `layoutKey`: change it when the header shows a different set of items (the
+ *  focused checkout header), so the pill is measured again. */
+export function useFloatingHeader(refs: Refs, { threshold = 80, duration = 0.42, offset = 12, layoutKey = '' } = {}) {
   useGSAP(
     () => {
       const header = refs.header.current;
@@ -48,7 +52,8 @@ export function useFloatingHeader(refs: Refs, { threshold = 80, duration = 0.42,
       const linkEls = (refs.links.current ?? []).filter(Boolean) as HTMLElement[];
       if (!header || !bg || !nav || !logo || !cta) return;
 
-      const items: HTMLElement[] = [logo, ...linkEls, cta];
+      const lead = refs.lead?.current ?? null;
+      const items: HTMLElement[] = [...(lead ? [lead] : []), logo, ...linkEls, cta];
       const RELEASE_AT = Math.max(1, threshold - HYSTERESIS);
 
       let tl: gsap.core.Timeline | null = null;
@@ -77,6 +82,9 @@ export function useFloatingHeader(refs: Refs, { threshold = 80, duration = 0.42,
         header!.classList.remove(MEASURE_CLASS);
 
         const shown = docks.filter((_, i) => isShown(items[i]));
+        if (shown.length === 0) {
+          return { dx: items.map(() => 0), dy: 0, clipX: 0, clipTop: 0, clipBottom: 0, restBottom: Math.max(0, bgH - barH), radius: 0 };
+        }
         const rowLeft = shown[0].left;
         const rowRight = shown[shown.length - 1].right;
         const pillW = rowRight - rowLeft + MARK_INSET + PILL_PAD;
@@ -181,6 +189,6 @@ export function useFloatingHeader(refs: Refs, { threshold = 80, duration = 0.42,
         header.classList.remove(DOCKED_CLASS);
       };
     },
-    { scope: refs.header, dependencies: [threshold, duration, offset] },
+    { scope: refs.header, dependencies: [threshold, duration, offset, layoutKey], revertOnUpdate: true },
   );
 }

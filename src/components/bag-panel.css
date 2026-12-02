@@ -1,0 +1,91 @@
+/* Bag panel (Figma "11 · Bag"): a native modal <dialog> so focus stays
+   inside, Escape closes it and the page behind is inert.
+   Phone (Sheet 38:604): a sheet from the bottom.
+   640 px and up (Panel 38:672): 480 px from the right over a dimmed page.
+   Motion: transform and opacity only, the drawer curve, under 300 ms; the
+   global reduced-motion rule makes it instant. */
+
+.bag-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: var(--ink);
+}
+.bag-dialog::backdrop {
+  background: transparent;
+}
+
+.bag-dim {
+  position: absolute;
+  inset: 0;
+  background: rgb(14 18 56 / 0.45);
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out);
+}
+
+.bag-panel {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: calc(100dvh - 32px);
+  padding: var(--space-lg);
+  padding-bottom: max(var(--space-lg), env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: 0 -6px 18px rgb(14 18 56 / 0.08);
+  transform: translateY(100%);
+  transition: transform 280ms var(--ease-drawer);
+  outline: none;
+}
+
+.bag-dialog[data-shown='true'] .bag-dim {
+  opacity: 1;
+}
+.bag-dialog[data-shown='true'] .bag-panel {
+  transform: none;
+}
+
+/* The list (and the links under it) scrolls; the top row and the pinned
+   footer (subtotal, delivery line, Checkout) stay put. */
+.bag-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Room for focus rings inside the scroll area. */
+  margin-inline: -4px;
+  padding: 0 4px 4px;
+}
+
+.bag-empty {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--space-md) var(--space-2xl);
+}
+
+@media (min-width: 640px) {
+  .bag-panel {
+    inset: 0 0 0 auto;
+    width: 480px;
+    max-height: none;
+    height: 100%;
+    padding: var(--space-xl);
+    border-radius: 0;
+    box-shadow: none;
+    transform: translateX(100%);
+  }
+}

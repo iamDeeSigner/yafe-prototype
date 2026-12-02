@@ -1,288 +1,307 @@
-'use client';
-
-import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import ProductCard from '@/components/ProductCard';
-import TextReveal from '@/components/motion/TextReveal';
-import CurtainSlider, { type CurtainSlide } from '@/components/motion/CurtainSlider';
+import Icon from '@/components/ui/Icon';
+import DropGrid from '@/components/home/DropGrid';
+import PersonFrame from '@/components/home/PersonFrame';
 import { products } from '@/data/products';
-import { approvedPhotos } from '@/data/images';
-import { useApp } from '@/context/AppContext';
+import PreviewNote from '@/components/ui/PreviewNote';
+import { NEXT_DROP, formatDropDate, isWhatsappLive, whatsappHref } from '@/data/site';
+import { episodes, listenMinutes, nextEssay, readMinutes, thisMonth } from '@/data/diary';
+import { pieceShortName, wornToWork } from '@/data/worn-to-work';
 
-/* ─── Ticker ───────────────────────────────────────────────────────────── */
+// Home sections from the Figma "Home sections" page (board 33:3), in the
+// order of the home screen "1 · Home · The Rail" (desktop 44:944, phone
+// 44:610), with the Mobbin layout notes applied (docs/site/MOBBIN-NOTES.md):
+// the Drop 01 row moves up under the hero, then a slim next-drop line. Each
+// section sits on the page gutters, 48 px top and bottom on phones and 96 px
+// on desktop, as in the design.
 
-const TICKER = [
-  'Drop 01 is on the rail',
-  'Insiders shop 48 hours early',
-  'Take the 8-question fit quiz',
-  'Dress for who you’re becoming',
-];
-
-export function Ticker() {
-  const line = TICKER.join('  ·  ') + '  ·  ';
+function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <div className="ticker relative overflow-hidden bg-cobalt py-3.5 text-paper">
-      <p className="sr-only">{TICKER.join('. ')}.</p>
-      <div aria-hidden="true" className="ticker-track flex w-max">
-        {[0, 1].map((k) => (
-          <span key={k} className="whitespace-pre pr-0 font-serif text-[17px] italic tracking-[0.02em]">
-            {line.repeat(3)}
+    <Link href={href} className="btn btn-text">
+      {children} <span className="btn-arrow" aria-hidden="true">→</span>
+    </Link>
+  );
+}
+
+/* ─── The drop (33:184): a Drop 01 row right under the hero ──────────── */
+
+export function TheDrop() {
+  return (
+    <section aria-labelledby="drop-title" className="pb-12 pt-4 lg:pb-16 lg:pt-8">
+      <div className="container-site mb-6 flex items-end justify-between gap-4 lg:mb-10">
+        <div className="flex flex-col gap-2">
+          <p className="t-eyebrow text-coral-deep">Drop 01</p>
+          <h2 id="drop-title" className="t-h2 text-ink">
+            The Core Collection
+          </h2>
+        </div>
+        <Link href="/shop" className="btn btn-text shrink-0" aria-label={`See all ${products.length} pieces`}>
+          See all {products.length} <span className="btn-arrow" aria-hidden="true">→</span>
+        </Link>
+      </div>
+      <DropGrid />
+    </section>
+  );
+}
+
+/* ─── Next drop: one slim line (Mobbin notes, Home "should") ─────────── */
+// The date is provisional (src/data/site.ts) and says so.
+
+export function NextDropLine() {
+  const date = formatDropDate();
+  return (
+    <section aria-label="Next drop" className="container-site pt-8 lg:pt-12">
+      <div className="flex flex-col items-start gap-1 border-y border-line py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
+        <p className="t-nav text-ink">
+          {NEXT_DROP.name}
+          <span aria-hidden="true"> · </span>
+          <span className="text-muted">
+            {date ? (NEXT_DROP.provisional ? `Provisional date: ${date}` : date) : 'Date coming soon'}
           </span>
-        ))}
-      </div>
-      <style>{`
-        .ticker-track { animation: ticker 60s linear infinite; }
-        .ticker:hover .ticker-track { animation-play-state: paused; }
-        @keyframes ticker { to { transform: translateX(-50%); } }
-        @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
-      `}</style>
-    </div>
-  );
-}
-
-/* ─── Drop 01: the rail of pieces ──────────────────────────────────────── */
-
-export function DropRail() {
-  const { fitProfile, wishlist, toggleWishlist } = useApp();
-  const railRef = useRef<HTMLUListElement>(null);
-  const yourSize = fitProfile.isComplete ? fitProfile.baseSize : null;
-
-  const scrollBy = (dir: 1 | -1) => {
-    const el = railRef.current;
-    if (!el) return;
-    const card = el.querySelector('li');
-    const step = card ? card.getBoundingClientRect().width + 20 : el.clientWidth * 0.8;
-    el.scrollBy({ left: dir * step * 2, behavior: 'smooth' });
-  };
-
-  return (
-    <section aria-labelledby="drop-title" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-340 px-5 sm:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow">Drop 01 · New desk</p>
-            <TextReveal as="h2" className="mt-4 font-serif text-[clamp(36px,4.4vw,64px)] leading-[1.05] tracking-[-0.015em]">
-              <span id="drop-title">
-                Cut for the week <em className="text-cobalt">you’re about to have.</em>
-              </span>
-            </TextReveal>
-          </div>
-          <div className="flex items-center gap-2">
-            <Link href="/shop" className="link-quiet mr-3 text-[15px]">
-              Shop all {products.length} pieces
-            </Link>
-            <button type="button" onClick={() => scrollBy(-1)} aria-label="Scroll back" className="hidden h-11 w-11 place-items-center rounded-full ring-1 ring-ink/15 sm:grid">
-              <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" aria-hidden="true"><path d="M10 3L5 8L10 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
-            <button type="button" onClick={() => scrollBy(1)} aria-label="Scroll on" className="hidden h-11 w-11 place-items-center rounded-full ring-1 ring-ink/15 sm:grid">
-              <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" aria-hidden="true"><path d="M6 3L11 8L6 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <ul
-        ref={railRef}
-        className="hide-scrollbar mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pb-2 sm:scroll-px-10 sm:px-10 min-[1440px]:px-[max(40px,calc((100vw-1280px)/2))]"
-      >
-        {products.map((product) => (
-          <li key={product.id} className="w-[72vw] shrink-0 snap-start sm:w-[300px] lg:w-[320px]">
-            <ProductCard
-              product={product}
-              sizes="(min-width: 1024px) 320px, (min-width: 640px) 300px, 72vw"
-              yourSize={yourSize}
-              saved={wishlist.has(product.id)}
-              onToggleSaved={() => toggleWishlist(product.id)}
-            />
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-/* ─── Fit you can trust ────────────────────────────────────────────────── */
-
-const FIT_STEPS = [
-  { title: 'Take the fit quiz', body: 'Eight questions about how you like your clothes to sit. No tape measure.' },
-  { title: 'See your size on every piece', body: 'Your size shows on each product, worked out for its cut.' },
-  { title: 'Read the fit note', body: 'Every piece tells you how it runs, before you buy it.' },
-  { title: 'Rate your fit', body: 'Tell us how it fits once it arrives. The next drop gets better for it.' },
-];
-
-export function FitSection() {
-  const { openQuiz, fitProfile } = useApp();
-  return (
-    <section aria-labelledby="fit-title" className="relative overflow-hidden bg-[#F4F0EA] py-20 sm:py-28">
-      <div className="mx-auto grid max-w-340 gap-14 px-5 sm:px-10 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-6">
-          <p className="eyebrow">Fit first</p>
-          <TextReveal as="h2" className="mt-4 font-serif text-[clamp(36px,4.4vw,64px)] leading-[1.05] tracking-[-0.015em]">
-            <span id="fit-title">
-              Eight questions, no tape measure. <em className="text-cobalt">Your size in every piece.</em>
-            </span>
-          </TextReveal>
-
-          <ol className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-            {FIT_STEPS.map((step, i) => (
-              <li key={step.title} className="border-t border-ink/15 pt-4">
-                <p className="text-[13px] tabular-nums text-muted">0{i + 1}</p>
-                <h3 className="mt-2 font-serif text-[22px] leading-tight">{step.title}</h3>
-                <p className="mt-2 text-[15px] leading-[1.5] text-muted">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <button type="button" onClick={openQuiz} className="btn btn-primary">
-              {fitProfile.isComplete ? 'Retake the fit quiz' : 'Find my size'}
-            </button>
-            {fitProfile.isComplete && (
-              <p className="text-[15px] text-muted">
-                Your size: <span className="text-ink">{fitProfile.baseSize}</span>
-              </p>
-            )}
-          </div>
-        </div>
-
-        <figure className="lg:col-span-6">
-          <div className="relative aspect-[3/2] overflow-hidden rounded-xl">
-            <Image
-              src="/brand/mockups/pk-03-swing-tags.jpg"
-              alt="Two YAFE swing tags: the cobalt front with the signature, and the back with the Adaeze Structured Blazer's fit note"
-              fill
-              sizes="(min-width: 1024px) 640px, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <figcaption className="mt-3 text-[14px] text-muted">The fit note travels with the piece, on its swing tag.</figcaption>
-        </figure>
+        </p>
+        <TextLink href="/drops">Get the alert</TextLink>
       </div>
     </section>
   );
 }
 
-/* ─── The week: approved photography in the curtain slider ─────────────── */
+/* ─── Fit quiz prompt (33:84) ───────────────────────────────────────────── */
 
-const WEEK: CurtainSlide[] = [
-  { ...approvedPhotos.stripedSuit, label: 'Monday', title: 'Into the week, sharp', position: '50% 25%' },
-  { ...approvedPhotos.blueJacket, label: 'Tuesday', title: 'Cobalt, on purpose', position: '50% 30%' },
-  { ...approvedPhotos.printSkirt, label: 'Wednesday', title: 'Print for the long lunch', position: '50% 25%' },
-  { ...approvedPhotos.redSuit, label: 'Thursday', title: 'Red for the big pitch', position: '58% 40%' },
-  { ...approvedPhotos.whiteSuit, label: 'Friday', title: 'White, off the clock', position: '50% 30%' },
-  { ...approvedPhotos.pleatedSkirt, label: 'Saturday', title: 'Colour, all weekend', position: '50% 30%' },
-  { ...approvedPhotos.redGround, label: 'Sunday', title: 'Rest. Then Monday.', position: '50% 25%' },
-];
-
-export function WeekSection() {
+export function FitQuizPrompt() {
   return (
-    <section aria-labelledby="week-title" className="py-20 sm:py-28">
-      <div className="mx-auto grid max-w-340 gap-12 px-5 sm:px-10 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-5">
-          <p className="eyebrow">The woman going places</p>
-          <TextReveal as="h2" className="mt-4 font-serif text-[clamp(36px,4.4vw,64px)] leading-[1.05] tracking-[-0.015em]">
-            <span id="week-title">
-              Seven days. <em className="text-cobalt">One wardrobe that keeps up.</em>
-            </span>
-          </TextReveal>
-          <p className="mt-6 max-w-[38ch] text-[18px] leading-[1.5] text-muted">
-            Pieces for a career, not a season. Swipe through a week of how we see her dressing: sharp on Monday, easy by Friday.
+    <section aria-labelledby="quiz-title" className="container-site py-12 lg:py-24">
+      <div className="flex flex-col items-center gap-6 rounded-xl bg-mist px-6 py-8 lg:flex-row lg:gap-16 lg:p-16">
+        <div className="relative aspect-square w-[220px] shrink-0 lg:w-[clamp(240px,25vw,360px)]">
+          <Image
+            src="/brand/illustrations/mannequin.png"
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 360px, 220px"
+            className="object-contain"
+          />
+        </div>
+        <div className="flex w-full flex-col items-start gap-[18px] lg:max-w-[640px]">
+          <p className="t-eyebrow text-cobalt">Fit quiz</p>
+          <h2 id="quiz-title" className="t-h2 text-ink">
+            Find your fit in 8 questions
+          </h2>
+          <p className="t-body-lg measure text-ink">
+            No tape measure. You get your size and a fit note for each piece, like ‘runs small’ or ‘longer torso’.
           </p>
-          <p className="mt-8 text-[13px] text-muted">Use the arrows, swipe, or the arrow keys.</p>
-        </div>
-        <div className="lg:col-span-6 lg:col-start-7">
-          <CurtainSlider slides={WEEK} label="A week of looks" />
+          <Link href="/fit-quiz" className="btn btn-primary w-full lg:w-auto">
+            Take the fit quiz <span className="btn-arrow" aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </section>
   );
 }
 
-/* ─── Insiders ─────────────────────────────────────────────────────────── */
+/* ─── Insiders (33:241) ─────────────────────────────────────────────────── */
 
 const PERKS = [
-  'First look at every drop, 48 hours early',
-  'The monthly letter',
-  'Masterclasses with women further along',
-  'The Circles: mentorship on WhatsApp',
-  'The YAFE Summit, once a year',
+  { title: 'A career-skills letter, every month', note: '“How to negotiate your first promotion.”' },
+  { title: '48 hours’ early access to every drop', note: 'Before anyone else.' },
+  { title: 'Quarterly masterclasses, free', note: 'With senior Nigerian women in finance, tech, media and policy.' },
+  { title: 'Mentorship circles on WhatsApp', note: 'One mentor, eight women, by sector.' },
 ];
 
-export function InsidersSection() {
+export function InsidersPrompt() {
   return (
-    <section aria-labelledby="insiders-title" className="relative overflow-hidden bg-ink py-20 text-paper sm:py-28">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="glow -right-32 top-10 h-[420px] w-[420px] bg-blush opacity-30" />
-        <div className="glow -bottom-40 left-1/3 h-[380px] w-[380px] bg-mist opacity-25" />
-      </div>
-      <div className="relative mx-auto grid max-w-340 gap-14 px-5 sm:px-10 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-6">
-          <p className="eyebrow text-paper/70">YAFE Insiders</p>
-          <TextReveal as="h2" className="mt-4 font-serif text-[clamp(36px,4.4vw,64px)] leading-[1.05] tracking-[-0.015em]">
-            <span id="insiders-title">
-              Your career has <em className="text-blush">a circle now.</em>
-            </span>
-          </TextReveal>
-          <ul className="mt-10 border-t border-paper/15">
-            {PERKS.map((perk) => (
-              <li key={perk} className="flex items-baseline gap-4 border-b border-paper/15 py-4 text-[17px]">
-                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 translate-y-[-3px] rounded-full bg-blush" />
-                {perk}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10 flex flex-wrap items-center gap-5">
-            <Link href="/insiders" className="btn btn-light">
-              Become an Insider
+    <section aria-labelledby="insiders-title" className="container-site py-12 lg:py-24">
+      <div className="grid gap-7 rounded-xl bg-blush-soft px-6 py-8 lg:grid-cols-2 lg:gap-24 lg:p-16">
+        <div className="flex flex-col items-start gap-[18px]">
+          <p className="t-eyebrow text-cobalt">YAFE Insiders</p>
+          <h2 id="insiders-title" className="t-h2 max-w-[520px] text-ink">
+            The wardrobe that grows with your career.
+          </h2>
+          <p className="t-h3 text-cobalt">₦5,000 a month</p>
+          <div className="flex w-full flex-col items-start gap-3 lg:w-auto lg:flex-row lg:items-center">
+            <Link href="/insiders/join" className="btn btn-primary w-full lg:w-auto">
+              Join Insiders <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
-            <p className="text-[15px] text-paper/75">₦5,000 a month. Leave whenever you like.</p>
+            <TextLink href="/insiders">How it works</TextLink>
           </div>
         </div>
-        <div className="lg:col-span-5 lg:col-start-8">
-          <div className="relative mx-auto max-w-[520px] rotate-[-4deg] rounded-[22px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] transition-transform duration-500 ease-[var(--ease-out)] [@media(hover:hover)]:hover:rotate-[-2deg]">
-            <Image
-              src="/brand/insiders-card.png"
-              alt="The YAFE Insiders card: the signature, the word Insiders and Insider no. 0001"
-              width={1400}
-              height={906}
-              sizes="(min-width: 1024px) 520px, 90vw"
-              className="h-auto w-full rounded-[22px]"
-            />
-          </div>
-        </div>
+        <ul className="flex flex-col gap-3.5 lg:gap-5">
+          {PERKS.map((perk) => (
+            <li key={perk.title} className="flex flex-col gap-1">
+              <p className="t-body-lg text-ink">
+                <span aria-hidden="true">—&nbsp; </span>
+                {perk.title}
+              </p>
+              <p className="t-small text-muted">{perk.note}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
-/* ─── How it arrives: the packaging mockups ────────────────────────────── */
+/* ─── The Diary (34:163) ────────────────────────────────────────────────── */
+// This month's essay from src/data/diary.ts (fictional writer, written in
+// full), with its byline and read time, and the latest YAFE Voice episode.
+// The Voice card promises no set length: it shows the latest episode's own
+// listening time (listenMinutes, as on the Diary).
 
-const ARRIVES = [
-  { src: '/brand/mockups/pk-06-garment-bag.jpg', alt: 'A cobalt YAFE garment bag on a brass rail beside an empty wooden hanger', caption: 'The garment bag, for the pieces that hang.' },
-  { src: '/brand/mockups/pk-01-mailer-open.jpg', alt: 'An open YAFE mailer box lined with the Yafe repeat, tissue folded inside', caption: 'The mailer, lined with the Yafe repeat.' },
-  { src: '/brand/mockups/pk-10-flat-lay.jpg', alt: 'A flat lay of the YAFE mailer, bag, swing tags, thank-you card and business card', caption: 'Tissue, a thank-you card and the fit note, tucked in.' },
-];
-
-export function ArrivesSection() {
+export function DiaryPrompt() {
+  const essay = thisMonth;
+  const minutes = readMinutes(essay);
+  const next = nextEssay(essay.slug);
+  const episode = episodes[0];
   return (
-    <section aria-labelledby="arrives-title" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-340 px-5 sm:px-10">
-        <p className="eyebrow">Made to keep</p>
-        <TextReveal as="h2" className="mt-4 max-w-[18ch] font-serif text-[clamp(36px,4.4vw,64px)] leading-[1.05] tracking-[-0.015em]">
-          <span id="arrives-title">
-            It arrives <em className="text-cobalt">ready for Monday.</em>
-          </span>
-        </TextReveal>
-        <div className="mt-12 grid gap-5 md:grid-cols-12">
-          {ARRIVES.map((item, i) => (
-            <figure key={item.src} className={i === 0 ? 'md:col-span-7' : i === 1 ? 'md:col-span-5' : 'md:col-span-12'}>
-              <div className={`relative overflow-hidden rounded-xl ${i === 2 ? 'aspect-[21/9]' : 'aspect-[3/2] md:aspect-auto md:h-[420px]'}`}>
-                <Image src={item.src} alt={item.alt} fill sizes={i === 2 ? '100vw' : '(min-width: 768px) 60vw, 100vw'} className="object-cover" />
-              </div>
-              <figcaption className="mt-3 text-[14px] text-muted">{item.caption}</figcaption>
-            </figure>
-          ))}
+    <section aria-labelledby="diary-title" className="container-site py-12 lg:py-24">
+      <div className="mb-6 flex flex-col gap-2 lg:mb-10">
+        <p className="t-eyebrow text-coral-deep">The YAFE Diary</p>
+        <h2 id="diary-title" className="t-h2 text-ink">
+          Real women on their careers
+        </h2>
+      </div>
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8">
+        <article className="relative flex flex-col gap-4 rounded-lg border border-line bg-white p-6 xl:flex-row xl:gap-10">
+          <PersonFrame
+            slot={essay.photo}
+            sizes="(min-width: 1280px) 340px, (min-width: 1024px) 50vw, 90vw"
+            className="aspect-[294/360] w-full shrink-0 xl:aspect-auto xl:h-[420px] xl:w-[340px]"
+          />
+          <div className="flex flex-col items-start gap-3.5">
+            <p className="t-eyebrow text-muted">{minutes ? `This month · ${minutes} min read` : 'This month'}</p>
+            <h3 className="t-quote max-w-[360px] text-ink">“{essay.title}”</h3>
+            {essay.byline && <p className="t-small max-w-[360px] text-ink">{essay.byline}</p>}
+            {next && <p className="t-small max-w-[360px] text-muted">Next: “{next.title}”</p>}
+            <Link
+              href={`/diary/${essay.slug}`}
+              className="btn btn-text after:absolute after:inset-0 after:rounded-lg after:content-['']"
+            >
+              Read the essay <span className="btn-arrow" aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </article>
+        <article className="relative flex flex-col justify-between gap-4 rounded-lg bg-ink px-6 py-8 text-paper lg:min-h-full">
+          <div className="flex flex-col gap-2.5">
+            <p className="t-eyebrow">YAFE Voice</p>
+            <h3 className="t-h3 max-w-[316px]">Conversations with senior Nigerian women</h3>
+          </div>
+          <Link
+            href={episode ? `/diary/voice/${episode.slug}` : '/diary'}
+            className="group flex items-center gap-3 after:absolute after:inset-0 after:rounded-lg after:content-['']"
+          >
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-ink transition-transform duration-150 ease-[var(--ease-out)] group-active:scale-[0.97]">
+              <Icon name="play" />
+            </span>
+            <span className="t-nav">
+              Listen to the latest episode
+              {episode && <span className="text-paper/80"> · {listenMinutes(episode)} min</span>}
+            </span>
+          </Link>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+/* ─── YAFE on the job (34:238) ──────────────────────────────────────────── */
+// Fictional women (src/data/worn-to-work.ts): name, job, city and the Drop 01
+// piece she wore, under a stand-in photo from the people slots. No label;
+// /preview discloses the fictional people. Photos are shared on the WhatsApp
+// line, so "Share yours" shows only once it's live; until then a Preview
+// note says when sharing opens (a link to the Help page would promise more
+// than it does).
+
+export const SHARE_PHOTO_HREF = whatsappHref('Hi YAFE, I’d like to share a photo of me wearing YAFE to work.');
+
+export function OnTheJob() {
+  const shareLive = isWhatsappLive();
+  return (
+    <section aria-labelledby="job-title" className="py-12 lg:py-24">
+      <div className="container-site mb-6 flex items-end justify-between gap-4 lg:mb-10">
+        <div className="flex flex-col gap-2">
+          <p className="t-eyebrow text-coral-deep">YAFE on the job</p>
+          <h2 id="job-title" className="t-h2 text-ink">
+            Worn to work, by you
+          </h2>
+        </div>
+        {shareLive && (
+          <div className="hidden lg:block">
+            <TextLink href={SHARE_PHOTO_HREF}>Share yours</TextLink>
+          </div>
+        )}
+      </div>
+      {/* Phones: a strip that scrolls sideways, focusable so the keyboard
+          can scroll it too. Desktop: four across. */}
+      <ul
+        tabIndex={0}
+        aria-label="Women wearing YAFE to work"
+        className="hide-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-[var(--gutter)] [scroll-padding-inline:var(--gutter)] lg:mx-auto lg:grid lg:max-w-[1440px] lg:grid-cols-4 lg:gap-6 lg:overflow-visible"
+      >
+        {wornToWork.map((woman) => {
+          const piece = pieceShortName(woman.pieceId);
+          return (
+            <li key={woman.slot} className="w-[160px] shrink-0 snap-start lg:w-auto">
+              <figure className="flex flex-col gap-2">
+                <PersonFrame
+                  slot={woman.slot}
+                  sizes="(min-width: 1024px) 300px, 160px"
+                  className="aspect-[150/200] w-full lg:aspect-[294/380]"
+                />
+                <figcaption className="flex flex-col">
+                  <span className="t-nav text-ink">{woman.name}</span>
+                  <span className="t-small text-muted">
+                    {woman.role}, {woman.city}
+                  </span>
+                  {piece && (
+                    <span className="t-small text-muted">
+                      in{' '}
+                      <Link href={`/shop/${woman.pieceId}`} className="link-quiet text-ink">
+                        {piece}
+                      </Link>
+                    </span>
+                  )}
+                </figcaption>
+              </figure>
+            </li>
+          );
+        })}
+      </ul>
+      {shareLive ? (
+        <div className="container-site mt-4 lg:hidden">
+          <TextLink href={SHARE_PHOTO_HREF}>Share yours</TextLink>
+        </div>
+      ) : (
+        <div className="container-site mt-4 lg:mt-6">
+          <PreviewNote>Photo sharing opens with our WhatsApp line.</PreviewNote>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/* ─── Founder (34:190) ──────────────────────────────────────────────────── */
+// Tolani is real: her own words only. The photo is the people slot
+// "founder", with no label. On phones the photo is cropped short so the
+// quote follows it on the same screen. The Our story page passes its own
+// eyebrow, so "Our story" isn't said twice there.
+
+export function Founder({ showStoryLink = true, eyebrow = 'Our story' }: { showStoryLink?: boolean; eyebrow?: string }) {
+  return (
+    <section aria-labelledby="founder-title" className="container-site py-12 lg:py-24">
+      <div className="flex flex-col items-center gap-6 lg:flex-row lg:gap-20">
+        <PersonFrame
+          slot="founder"
+          sizes="(min-width: 1024px) 480px, 90vw"
+          className="aspect-[342/260] w-full shrink-0 lg:aspect-[480/580] lg:w-[clamp(360px,33.33vw,480px)]"
+        />
+        <div className="flex w-full flex-col items-start gap-5 lg:max-w-[560px]">
+          <p className="t-eyebrow text-coral-deep">{eyebrow}</p>
+          <h2 id="founder-title" className="t-quote text-ink">
+            “Built by women who knew what was missing.”
+          </h2>
+          <p className="t-body-lg measure text-muted">
+            Hey, I’m Tolani. YAFE started with a gap: workwear that falls apart after two wears, or costs a week’s salary.
+          </p>
+          {showStoryLink && <TextLink href="/our-story">Read our story</TextLink>}
         </div>
       </div>
     </section>

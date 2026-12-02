@@ -15,16 +15,22 @@
   list-style: none;
 }
 
+/* Words may wrap (narrow screens, larger text or a text-spacing override),
+   balanced so a wrapped moment reads as two even lines. */
 .mw_item {
-  white-space: nowrap;
   line-height: 1.05;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-/* Built: every word sits on the drum. The soft mask fades the top and
-   bottom of the drum into the paper. */
+/* Built: every word sits on the drum. All the words share one grid cell,
+   centred in the drum, so each takes the full column width and the drum is
+   sized from the tallest (see layout() in MomentWheel.tsx). The soft mask
+   fades the top and bottom of the drum into the paper. */
 .mw_is-built .mw_list {
   position: relative;
+  display: grid;
+  align-items: center;
   /* Words further round the drum shrink toward the left edge, so the
      column stays left-aligned. */
   perspective-origin: 0% 50% !important;
@@ -33,9 +39,7 @@
 }
 
 .mw_is-built .mw_item {
-  position: absolute;
-  top: 50%;
-  left: 0;
+  grid-area: 1 / 1;
   transform-origin: 0 50%;
   backface-visibility: hidden;
   will-change: transform, opacity;

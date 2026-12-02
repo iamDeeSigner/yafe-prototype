@@ -1,16 +1,17 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import MomentWheel from '@/components/motion/MomentWheel';
 import { products, formatPrice } from '@/data/products';
 import { getProductImage } from '@/data/images';
-import { useApp } from '@/context/AppContext';
 
-// Her week, one moment at a time, each with the Drop 01 piece cut for it.
-// The wheel spins through once and lands on the brand line.
+// Home first screen: "Dress for…". Replaces the Figma "Rail scene" (the owner
+// asked for a new hero idea). Her week, one moment at a time, each with the
+// Drop 01 piece cut for it; the wheel spins through once and lands on the
+// brand line. Type, buttons and colours use the Figma tokens (.t-*, .btn).
 const MOMENTS = [
   { word: 'the 9 a.m.', productId: 'yafe-005' },
   { word: 'the pitch', productId: 'yafe-002' },
@@ -20,12 +21,30 @@ const MOMENTS = [
   { word: 'who you’re becoming.', productId: 'yafe-001' },
 ];
 
+// The longest moment ("who you're becoming.") should sit on one line, so the
+// display size steps down a little from the Figma 46/80 on narrow screens
+// (at 46 px it needs 352 px; a 390 phone column is 338). If it still doesn't
+// fit (a small phone, larger text, a text-spacing override), the wheel lets
+// it wrap and grows to the taller word instead of clipping it.
+const WHEEL_SIZE = 'text-[clamp(34px,10.5vw,46px)] lg:text-[clamp(52px,5.8vw,80px)]';
+
 const prices = products.map((p) => p.price);
 const priceRange = `${formatPrice(Math.min(...prices))} to ${formatPrice(Math.max(...prices))}`;
 
+// Reduced motion, read so the first client render matches the server HTML
+// (no preference on the server), then updated after hydration.
+const REDUCE_QUERY = '(prefers-reduced-motion: reduce)';
+function subscribeReduce(onChange: () => void) {
+  const mq = window.matchMedia(REDUCE_QUERY);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
+}
+function useReducedMotionSafe() {
+  return useSyncExternalStore(subscribeReduce, () => window.matchMedia(REDUCE_QUERY).matches, () => false);
+}
+
 export default function Hero() {
-  const { openQuiz } = useApp();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const [index, setIndex] = useState(MOMENTS.length - 1);
 
   const pieces = useMemo(
@@ -39,8 +58,17 @@ export default function Hero() {
 
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
-      {/* Glows at the edges: mist top right, blush bottom left. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {/* Glows at the edges: mist top right, blush bottom left. They fade out
+          over the last 120 px, so the hero's edge (now above the fold on
+          desktop) isn't a hard line through the blush. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          maskImage: 'linear-gradient(to bottom, #000 calc(100% - 120px), transparent)',
+          WebkitMaskImage: 'linear-gradient(to bottom, #000 calc(100% - 120px), transparent)',
+        }}
+      >
         <div className="glow glow-mist -right-40 top-[38%] h-[300px] w-[300px] opacity-45 lg:-right-48 lg:top-[12%] lg:h-[520px] lg:w-[520px] lg:opacity-55" />
         <div className="glow glow-blush -bottom-40 -left-40 h-[300px] w-[300px] opacity-45 lg:-bottom-56 lg:-left-48 lg:h-[520px] lg:w-[520px] lg:opacity-60" />
         <div
@@ -54,12 +82,14 @@ export default function Hero() {
         />
       </div>
 
-      <div className="relative mx-auto grid max-w-340 gap-10 px-5 pb-16 pt-6 sm:px-10 lg:min-h-[calc(100svh-88px)] lg:grid-cols-12 lg:items-center lg:gap-6 lg:pb-12">
+      {/* Desktop: the hero stops short of the fold, so the Drop 01 row's
+          heading shows below it and says there's more (no false floor). */}
+      <div className="container-site relative grid gap-10 pb-12 pt-8 lg:min-h-[calc(100svh-93px-96px)] lg:grid-cols-12 lg:items-center lg:gap-6 lg:py-12">
         {/* Words */}
         <div className="lg:col-span-7">
-          <p className="eyebrow">Drop 01 · New desk</p>
+          <p className="t-eyebrow text-coral-deep">Drop 01</p>
 
-          <h1 id="hero-title" className="mt-6 font-serif text-[clamp(44px,6.2vw,96px)] leading-[1.02] tracking-[-0.02em]">
+          <h1 id="hero-title" className={`t-display mt-5 text-ink ${WHEEL_SIZE}`}>
             Dress for
             <span className="sr-only"> who you’re becoming.</span>
           </h1>
@@ -67,29 +97,29 @@ export default function Hero() {
             words={MOMENTS.map((m) => m.word)}
             onIndexChange={setIndex}
             dotLabel={(w) => `Show the piece for ${w.replace(/\.$/, '')}`}
-            className="-mt-[0.15em] text-[clamp(34px,6.2vw,96px)] tracking-[-0.02em]"
+            className={`t-display-italic -mt-[0.15em] ${WHEEL_SIZE}`}
           />
 
-          <p className="mt-6 max-w-[34ch] text-[18px] leading-[1.5] text-muted">
+          <p className="t-body-lg mt-6 max-w-[34ch] text-muted">
             Workwear cut for the week you’re about to have, with a fit note on every piece so you can buy your size the first time.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/shop" className="btn btn-primary">
-              Shop Drop 01
+              Shop Drop 01 <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
-            <button type="button" onClick={openQuiz} className="btn btn-soft">
+            <Link href="/fit-quiz" className="btn btn-soft">
               Find my size
-            </button>
+            </Link>
           </div>
-          <p className="mt-5 text-[14px] text-muted">
-            {priceRange}. The price you see is the price.
-          </p>
+          {/* Delivery is paid by her and the fees aren't set yet, so the line
+              doesn't promise the price is all she pays. */}
+          <p className="t-small mt-5 text-muted">{priceRange}. One fair price, every day. Delivery extra.</p>
         </div>
 
         {/* The fitting-room frame: the piece for the moment swings onto its hook. */}
         <div className="relative lg:col-span-5">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[520px] overflow-hidden rounded-t-[999px] rounded-b-2xl bg-wall">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[520px] overflow-hidden rounded-b-lg rounded-t-full bg-wall">
             {pieces.map((piece, i) => {
               const on = i === index;
               return (
@@ -124,9 +154,9 @@ export default function Hero() {
           </div>
 
           {/* Fit note: the promise, shown on the piece itself. */}
-          <div className="relative z-10 mx-auto -mt-16 w-[88%] max-w-[420px] rounded-2xl bg-paper p-5 shadow-[0_18px_40px_-18px_rgba(14,18,56,0.35)] sm:p-6 lg:absolute lg:-left-10 lg:bottom-8 lg:mt-0 lg:w-[340px]">
+          <div className="relative z-10 mx-auto -mt-16 w-[88%] max-w-[420px] rounded-lg border border-line bg-white p-5 shadow-[var(--shadow-soft)] sm:p-6 lg:absolute lg:-left-10 lg:bottom-8 lg:mt-0 lg:w-[340px]">
             <div className="flex items-center gap-3">
-              <p className="eyebrow">Fit note</p>
+              <p className="t-eyebrow text-muted">Fit note</p>
               <span aria-hidden="true" className="stitch-line flex-1" />
             </div>
             {/* All notes share one grid cell and crossfade, so the card keeps
@@ -146,13 +176,13 @@ export default function Hero() {
                       transform: on || reduce ? 'none' : 'translateY(4px)',
                     }}
                   >
-                    <p className="mt-3 text-[16px] leading-[1.45] text-ink">{piece.product.sizeInsight}</p>
+                    <p className="t-body mt-3 text-ink">{piece.product.sizeInsight}</p>
                     <Link
                       href={`/shop/${piece.productId}`}
-                      className="mt-4 flex items-baseline justify-between gap-3 border-t border-line pt-3"
+                      className="mt-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-t border-line pt-3"
                     >
-                      <span className="font-serif text-[19px] leading-tight">{piece.product.name}</span>
-                      <span className="shrink-0 text-[15px] tabular-nums text-muted">{formatPrice(piece.product.price)}</span>
+                      <span className="t-h3 text-ink">{piece.product.name}</span>
+                      <span className="t-price shrink-0 text-muted">{formatPrice(piece.product.price)}</span>
                     </Link>
                   </div>
                 );

@@ -2,7 +2,39 @@
 
 **Last updated:** 2 December 2026. Committed (main, 39df42d) and **live at https://yafe-prototype.vercel.app** (deployed with the Vercel CLI from this Mac, fonts included).
 
-## What changed (2 Dec)
+## Now: rebuilding every page from Figma (started 2 Dec, evening)
+
+The owner's correction: the site must be **built from the Figma "Screens · v1" designs** (not a reskin of the old pages), with our own images, then improved with **Mobbin** references, then reviewed against the **Best Practices Library**, fixed and deployed. Shared brief for all builders: `docs/site/BUILD-BRIEF.md`.
+
+- Done by the lead: Figma tokens (14 text roles, spacing, radius, colours) and the Figma components (Button, Chip, Text field, Radio option, Accordion row) in `globals.css`; Figma icons in `public/icons`; header and footer rebuilt to the Figma components (floating pill kept on scroll); Figma product card; glow block; drop countdown; sign-up field; the chat button with its concierge menu; `/preview`.
+- Built from Figma (six parallel builders, all done 2 Dec evening): Home (new hero kept, Figma sections below) + Waitlist + Our story · Shop + Product · Fit quiz + Rate your fit + Drops · Insiders ×4 + Diary ×3 · Bag + Checkout + Saved · Account + Order tracking + Help + states + redirects. Every route: 200, one h1, no console errors, no sideways scroll at 390 and 1440; tsc and eslint clean; production build passes.
+- Mobbin research done: `docs/site/MOBBIN-NOTES.md` (21 page groups, top-10 list). The builders are applying the must/should changes now.
+- Best Practices review done (all 837 rules: 339 pass, 118 broke, 323 don't apply, 57 couldn't check) and every break fixed except the open items in `docs/site/BEST-PRACTICES-REVIEW.md`. Re-checked after the fixes: types, lint, a production build, and all 28 pages at 390 and 1440 (one h1, no console errors, no sideways scroll).
+- Placeholder content is now fiction with no "Sample" labels (owner, 2 Dec night); /preview carries the one disclosure, plus a Privacy section.
+- Next: Tolani's real photo for the founder spot; confirm the "to confirm" facts (delivery fees, cut-off, Insiders billing, Drop 02 date, WhatsApp number); a usability test with five women like Amaka (UX-099).
+- Quality comments widget (Quality, `embed.usequality.app`) added to every page's head and deployed on 2 Dec (commit de8d9c2). No CSP exists, so nothing else was needed. Its launcher is a 114 px iframe in the bottom-right corner, so the chat button now stacks above it (`--chat-right` / `--chat-bottom` in `globals.css`). Set them back to 16 px when Quality comes off.
+
+### Gaps, handled with stand-ins (owner's decision, 2 Dec evening)
+
+Every part that needs a service we don't have yet works in a simple way and carries a **Preview** label that links to `/preview` ("About this preview site", linked from the footer). The list is `src/data/standins.ts`; what the stand-ins save stays in the visitor's browser (`src/lib/local-store.ts`), and `/preview` can clear it.
+
+| Gap | Stand-in now | To make it real |
+|---|---|---|
+| WhatsApp number | The chat button opens a concierge menu (size, order, delivery and returns, something else) on this site. | Set `WHATSAPP_NUMBER` in `src/data/site.ts`: every button becomes a WhatsApp link. |
+| Next drop date | Drop 02 shows a **provisional** date: Saturday 6 March 2027, 9 am Lagos, labelled "Provisional date". | Put the real date in `NEXT_DROP.opensAt` and set `provisional: false`. |
+| Mailchimp | Sign-ups are saved in the browser, with a Preview note. | Connect Mailchimp (needs the owner's account). |
+| Payments | Test-mode checkout: method choice, no card fields, a test order saved in the browser. | A Nigerian payment provider (the plan marks it "to confirm"). |
+| Sign-in | Email-only sign-in remembered in the browser. | Real accounts. |
+| Order tracking | Test orders + one sample order; progress worked out from the order time. | The shop's order system and delivery partner. |
+| Events booking | Reserve a place (saved in the browser) + calendar file. | An events tool. |
+| Podcast | Play reads the episode notes aloud with the device's voice. | Recorded episodes on a podcast host. |
+| Substack Diary | Essays on the site, sample ones labelled "Sample". | Real essays, here or from Substack. |
+| Easysize | Our own fit quiz. | A sizing partner, or keep ours. |
+| Photos of people | Approved photos first, then free stock at 4K (`src/data/people.ts`; credits on `/preview` and in `~/Documents/YAFE Brand/Photography/People stock/SOURCES.md`). Fictional names sit beside them (owner's choice, 2 Dec, made knowing the Pexels/Unsplash licences don't allow implying a pictured model endorses YAFE). | YAFE's own shoot and customer photos. |
+| Founder photo | Tolani is real, so no stand-in face: a Drop 01 close-up (Adaeze blazer) holds her spot. | Tolani's own photo (asked for, 2 Dec). |
+| Placeholder content | No "Sample" labels (owner, 2 Dec night): people, essays, Voice episodes, events and the demo order are written as believable fiction; `/preview` says so once for the whole site. Business facts and proof are never invented. | Real stories, guests, events and orders. |
+
+## Earlier pass (2 Dec, morning; superseded by the Figma build)
 
 - **Brand in code.** Paper, ink, cobalt, coral, mist and blush tokens in `src/app/globals.css`. Old colour names are remapped, so pages not yet redesigned follow the palette. Halichops Serif, Italic and Sans load from `public/fonts/` (git-ignored: the licence forbids sharing the files and the repo is public). No faux bold.
 - **Logo.** Mostpia "Yafe" outlined to a vector: `src/components/brand/YafeSignature.tsx` (and `public/brand/yafe-signature.svg`). Tab icon = M2 badge (`src/app/icon.png`).

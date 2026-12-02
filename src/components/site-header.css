@@ -1,8 +1,11 @@
-/* Site header. Floating behaviour adapted from Annnimate "floating-navbar".
-   Open: ink on paper, full width. Docked: an ink pill with paper text. */
+/* Site header (Figma component "Header": Device=Desktop/Phone, Layout=Standard).
+   At the top of the page it is the Figma bar: paper, a hairline underneath,
+   logo left, the five site-map links in the middle, search / saved / account /
+   bag on the right (phone: menu, logo, bag). Once you scroll it folds into a
+   floating ink pill (Annnimate "floating-navbar"), and opens again at the top. */
 
 .fnb_wrap {
-  --fnb-bar-h: 88px;
+  --fnb-bar-h: 93px;
   position: fixed;
   top: 0;
   left: 0;
@@ -10,6 +13,18 @@
   z-index: 50;
   height: var(--fnb-bar-h);
   pointer-events: none;
+}
+
+/* The Figma bar: paper with the default border underneath. */
+.fnb_rest {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg-page);
+  border-bottom: 1px solid var(--color-border-default);
+  transition: opacity 220ms var(--ease-out);
+}
+.fnb_wrap.is-docked .fnb_rest {
+  opacity: 0;
 }
 
 .fnb_bg {
@@ -38,16 +53,24 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   height: 100%;
-  padding: 0 clamp(20px, 3.2vw, 48px);
-  color: var(--ink);
+  padding: 0 var(--gutter-header);
+  color: var(--color-text-primary);
   transition: color 260ms ease;
 }
 .fnb_wrap.is-docked .fnb_nav {
   color: var(--paper);
 }
 
+.fnb_lead {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  pointer-events: auto;
+}
+
 .fnb_logo {
   grid-column: 1;
+  grid-row: 1;
   justify-self: start;
   display: inline-flex;
   align-items: center;
@@ -57,96 +80,96 @@
 }
 .fnb_logo svg {
   display: block;
-  height: 38px;
+  height: 44px;
   width: auto;
 }
 
+/* Figma Menu: Desktop/Navigation, 36 px apart. */
 .fnb_links {
   grid-column: 2;
+  grid-row: 1;
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 36px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .fnb_link {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 0;
-  border: 0;
-  background: none;
+  min-height: 44px;
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
   color: inherit;
-  opacity: 0.82;
-  cursor: pointer;
   pointer-events: auto;
-  transition: opacity 180ms ease;
 }
-.fnb_link[aria-current='page'] {
-  opacity: 1;
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  text-decoration-thickness: 1px;
+.fnb_link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms var(--ease-out);
+}
+.fnb_link[aria-current='page']::after {
+  transform: scaleX(1);
 }
 @media (hover: hover) and (pointer: fine) {
-  .fnb_link:hover { opacity: 1; }
+  .fnb_link:hover::after { transform: scaleX(1); }
 }
 
+/* Figma Tools: 24 px icons, 20 px apart. Each sits in a 40 px hit area. */
 .fnb_cta {
   grid-column: 3;
+  grid-row: 1;
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0;
+  margin-right: -8px;
   pointer-events: auto;
 }
 
-.fnb_pillbtn {
+.fnb_tool {
   position: relative;
-  isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 40px;
-  min-height: 40px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1;
-  color: inherit;
-  cursor: pointer;
-}
-.fnb_pillbtn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background-color: currentColor;
-  opacity: 0.1;
-  transition: opacity 200ms ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .fnb_pillbtn:hover::before { opacity: 0.18; }
-}
-.fnb_count {
   display: inline-grid;
   place-items: center;
-  min-width: 20px;
-  height: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 160ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fnb_tool:hover { background-color: color-mix(in srgb, currentColor 8%, transparent); }
+}
+.fnb_tool[aria-current='page'] { background-color: color-mix(in srgb, currentColor 8%, transparent); }
+
+.fnb_count {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
   padding: 0 5px;
   border-radius: 999px;
   background: var(--cobalt);
-  color: var(--paper);
-  font-size: 12px;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 .fnb_wrap.is-docked .fnb_count {
@@ -154,25 +177,36 @@
   color: var(--ink);
 }
 
-.fnb_menu { display: none; }
+.fnb_menu,
+.fnb_phone-only { display: none; }
 
 /* Docked layout, applied for one synchronous measurement only. */
 .fnb_wrap.is-measuring .fnb_nav {
   display: flex;
   justify-content: center;
 }
-.fnb_wrap.is-measuring .fnb_logo { margin-right: 22px; }
-.fnb_wrap.is-measuring .fnb_links { gap: 22px; margin-right: 14px; }
+.fnb_wrap.is-measuring .fnb_logo { margin-right: 26px; }
+.fnb_wrap.is-measuring .fnb_links { gap: 24px; margin-right: 18px; }
+.fnb_wrap.is-measuring .fnb_lead { margin-right: 10px; }
 
-@media (max-width: 860px) {
-  .fnb_wrap { --fnb-bar-h: 72px; }
-  .fnb_links { display: none; }
-  .fnb_menu { display: inline-flex; }
+/* Phone header (Figma Device=Phone): menu, logo in the middle, bag. */
+@media (max-width: 1023.98px) {
+  .fnb_wrap { --fnb-bar-h: 67px; }
+  .fnb_links,
+  .fnb_desktop-only { display: none; }
+  .fnb_menu,
+  .fnb_phone-only { display: inline-grid; }
+  .fnb_logo {
+    grid-column: 2;
+    justify-self: center;
+  }
   .fnb_logo svg { height: 34px; }
+  .fnb_lead { margin-left: -10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fnb_nav { transition: none; }
+  .fnb_nav,
+  .fnb_rest { transition: none; }
 }
 
 /* ─── Phone menu ─────────────────────────────────────────────────────── */
@@ -182,8 +216,8 @@
   z-index: 60;
   display: flex;
   flex-direction: column;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
   opacity: 0;
   transform: translateY(-12px);
   visibility: hidden;
@@ -200,4 +234,25 @@
     opacity 240ms var(--ease-out),
     transform 240ms var(--ease-out),
     visibility 0s;
+}
+
+/* Focused checkout header: logo and bag only, with the "Test checkout" label
+   (Figma checkout top bar). The hidden items drop out of the pill's measure. */
+.fnb_wrap[data-focused] .fnb_links,
+.fnb_wrap[data-focused] .fnb_desktop-only,
+.fnb_wrap[data-focused] .fnb_menu {
+  display: none;
+}
+.fnb_focus-label {
+  margin-right: 8px;
+  white-space: nowrap;
+}
+@media (max-width: 1023.98px) {
+  /* Phones centre the logo; the page's own heading and test-mode note say it. */
+  .fnb_focus-label { display: none; }
+}
+
+/* Very wide screens: the header row lines up with the 1440 px content. */
+@media (min-width: 1600px) {
+  .fnb_nav { max-width: 1440px; margin-inline: auto; }
 }

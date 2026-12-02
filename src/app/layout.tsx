@@ -3,6 +3,8 @@ import "./globals.css";
 import { AppProvider } from "@/context/AppContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import OfflineNotice from "@/components/states/OfflineNotice";
 
 export const metadata: Metadata = {
   title: {
@@ -24,8 +26,11 @@ export default async function RootLayout({
 }>) {
   // Dev-only tools (Agentation, CSS Studio). The import sits behind the
   // NODE_ENV check, so production builds never reference them.
+  // YAFE_NO_DEVTOOLS=1 turns them off for screenshot checks.
   const DevTools =
-    process.env.NODE_ENV === "development" ? (await import("@/components/DevTools")).default : null;
+    process.env.NODE_ENV === "development" && !process.env.YAFE_NO_DEVTOOLS
+      ? (await import("@/components/DevTools")).default
+      : null;
 
   return (
     <html lang="en-NG" className="h-full antialiased">
@@ -42,10 +47,12 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col bg-paper text-ink font-sans">
         <AppProvider>
           <Navbar />
-          <main id="main" tabIndex={-1} className="flex-1 pt-[72px] min-[861px]:pt-[88px] outline-none">
+          <main id="main" tabIndex={-1} className="flex-1 overflow-x-clip pt-[67px] lg:pt-[93px] outline-none">
             {children}
           </main>
           <Footer />
+          <WhatsAppButton />
+          <OfflineNotice />
           {DevTools && <DevTools />}
         </AppProvider>
       </body>

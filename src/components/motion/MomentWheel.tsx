@@ -3,9 +3,11 @@
 // Adapted from Annnimate "rotating-words" (starter pack, free to use).
 // Changes for YAFE: TypeScript; reports the centre word (onIndexChange) so
 // the hero can change the garment with it; left-aligned; no weight stepping
-// (Halichops has one weight); dot hit areas are 24 px; reduced motion jumps
+// (Halichops has one weight); dot tap areas are 44 px; reduced motion jumps
 // instead of turning; the drum is hidden from screen readers (the heading
-// carries the real sentence).
+// carries the real sentence); words may wrap, and the drum is sized from the
+// tallest word and re-measured whenever a word changes size (width, fonts,
+// a text-spacing override), so a long moment never clips.
 
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
@@ -77,11 +79,13 @@ export default function MomentWheel({
       let tl: gsap.core.Timeline | null = null;
       let st: ScrollTrigger | null = null;
       let goTween: gsap.core.Tween | null = null;
-      let resizeTimer: ReturnType<typeof setTimeout> | undefined;
-      let lastWidth = window.innerWidth;
+      let ready = false;
+      let frame = 0;
 
       function layout() {
-        const itemH = items[0].offsetHeight || 1;
+        // The tallest word sets the spacing, so a word that wraps to two
+        // lines never overlaps its neighbours.
+        const itemH = Math.max(...items.map((el) => el.offsetHeight)) || 1;
         radius = (itemH * ITEM_GAP) / (2 * Math.sin((step * Math.PI) / 360));
         list!.style.height = Math.round(radius * 2) + 'px';
         list!.style.perspective = Math.round(radius * PERSPECTIVE) + 'px';
@@ -101,7 +105,7 @@ export default function MomentWheel({
           const near = Math.max(0, 1 - Math.abs(d));
           const fade = 1 - Math.abs(a) / 90;
           el.style.visibility = '';
-          el.style.transform = `translateY(-50%) translateZ(${-radius}px) rotateX(${-a}deg) translateZ(${radius}px)`;
+          el.style.transform = `translateZ(${-radius}px) rotateX(${-a}deg) translateZ(${radius}px)`;
           el.style.opacity = String(DIM * fade + (1 - DIM) * near);
           if (blur) {
             const depth = Math.max(0, (Math.abs(a) / 90 - BLUR_FROM) / (1 - BLUR_FROM));
@@ -142,25 +146,29 @@ export default function MomentWheel({
         tl.to(drum, { p: last, duration: SETTLE_DURATION, ease: 'annnimateInOut', onUpdate: render }, spin);
         st = ScrollTrigger.create({ trigger: root, start: 'top 85%', once: true, animation: tl });
         gsap.set(root, { autoAlpha: 1 });
+        ready = true;
       }
 
       function showStatic() {
         drum.p = last;
         layout();
         gsap.set(root, { autoAlpha: 1 });
+        ready = true;
       }
 
       const fontsReady = document.fonts?.ready ?? Promise.resolve();
 
-      function onResize() {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-          if (window.innerWidth === lastWidth) return;
-          lastWidth = window.innerWidth;
+      // Re-measure when any word changes size: a new column width, a late
+      // font, or a reader's own text spacing. Height-only window changes
+      // (a phone's address bar) don't touch the words, so they don't fire.
+      const ro = new ResizeObserver(() => {
+        if (!ready || frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
           layout();
-        }, 150);
-      }
-      window.addEventListener('resize', onResize);
+        });
+      });
+      items.forEach((el) => ro.observe(el));
       root.classList.add('mw_is-built');
 
       const mm = gsap.matchMedia();
@@ -188,8 +196,8 @@ export default function MomentWheel({
       );
 
       return () => {
-        clearTimeout(resizeTimer);
-        window.removeEventListener('resize', onResize);
+        ro.disconnect();
+        if (frame) cancelAnimationFrame(frame);
         mm.revert();
         goToRef.current = null;
         root.classList.remove('mw_is-built');
@@ -219,7 +227,11 @@ export default function MomentWheel({
           </li>
         ))}
       </ul>
-      <div className="mw_nav" role="group" aria-label="Moments">
+      {/* Each dot's button is a 44 px tap area (the drawn dot is unchanged);
+          the row is pulled up and left by the extra 10 and 16 px so the dots
+          sit where they did. Classes are !important because the wheel's CSS
+          is unlayered. */}
+      <div className="mw_nav -mt-[calc(0.45em+10px)]! -ml-4!" role="group" aria-label="Moments">
         {words.map((word, i) => (
           <button
             key={word}
@@ -227,7 +239,7 @@ export default function MomentWheel({
               dotRefs.current[i] = el;
             }}
             type="button"
-            className="mw_dot"
+            className="mw_dot h-11! min-h-11! w-11!"
             aria-label={dotLabel(word)}
             onClick={() => goToRef.current?.(i)}
           />

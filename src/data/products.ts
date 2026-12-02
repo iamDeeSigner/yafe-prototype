@@ -10,6 +10,8 @@ export interface Product {
   artisanYears: number;
   image: string;
   sizeInsight: string;
+  /** The short fit note under the product card (Figma "2 · Shop" cards). */
+  fitShort: string;
 }
 
 export const products: Product[] = [
@@ -27,6 +29,7 @@ export const products: Product[] = [
     image: '/products/drop01/yafe-001/front.jpg',
     sizeInsight:
       'Cut oversized on purpose. Take your usual size for a relaxed drape.',
+    fitShort: 'Intentionally oversized',
   },
   {
     id: 'yafe-002',
@@ -42,6 +45,7 @@ export const products: Product[] = [
     image: '/products/drop01/yafe-002/front.jpg',
     sizeInsight:
       'Close-fitting, with stretch. Prefer room through the hips? Go up a size.',
+    fitShort: 'Body-skimming: size up for ease',
   },
   {
     id: 'yafe-003',
@@ -57,6 +61,7 @@ export const products: Product[] = [
     image: '/products/drop01/yafe-003/front.jpg',
     sizeInsight:
       'Fitted at the bust, relaxed through the peplum. Take your usual size.',
+    fitShort: 'Fitted at the bust',
   },
   {
     id: 'yafe-004',
@@ -72,6 +77,7 @@ export const products: Product[] = [
     image: '/products/drop01/yafe-004/front.jpg',
     sizeInsight:
       'Relaxed through the body. For a neater tuck, go down a size.',
+    fitShort: 'Relaxed through the body',
   },
   {
     id: 'yafe-005',
@@ -79,7 +85,7 @@ export const products: Product[] = [
     price: 38500,
     category: 'Blazers',
     description:
-      'A sharp, tailored blazer with clean lines and a nipped waist with belt detail. Crafted in rich jewel tones with wide-leg matching trousers available separately.',
+      'A sharp, tailored blazer with clean lines and a nipped waist with belt detail. Crafted in rich jewel tones.',
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     colors: ['Royal Purple', 'Navy', 'Charcoal'],
     artisanName: 'Mama Nkechi Tailoring',
@@ -87,6 +93,7 @@ export const products: Product[] = [
     image: '/products/drop01/yafe-005/front.jpg',
     sizeInsight:
       'Runs slightly fitted through the shoulders. Between sizes? Go up.',
+    fitShort: 'Runs slightly fitted at the shoulders',
   },
   {
     id: 'yafe-006',
@@ -102,6 +109,7 @@ export const products: Product[] = [
     image: '/products/drop01/yafe-006/front.jpg',
     sizeInsight:
       'True to size at the waist. Slim through the thigh with a straight leg. Ankle-length cut sits just above the shoe.',
+    fitShort: 'True to size at the waist',
   },
   {
     id: 'yafe-007',
@@ -117,6 +125,7 @@ export const products: Product[] = [
     image: '/products/drop01/yafe-007/front.jpg',
     sizeInsight:
       'Generous through the hip. True to size at the waist. Inseam is 32 inches, ideal for pairing with heels.',
+    fitShort: 'Generous through the hip',
   },
   {
     id: 'yafe-008',
@@ -132,6 +141,7 @@ export const products: Product[] = [
     image: '/products/drop01/yafe-008/front.jpg',
     sizeInsight:
       'The wrap adjusts at the waist. Take your usual size for the best fit at the shoulders and sleeves.',
+    fitShort: 'Adjustable wrap',
   },
 ];
 
