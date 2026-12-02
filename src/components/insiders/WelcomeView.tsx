@@ -5,7 +5,6 @@ import Link from 'next/link';
 import InsiderCard from '@/components/insiders/InsiderCard';
 import InviteButton from '@/components/insiders/InviteButton';
 import WelcomeSteps from '@/components/insiders/WelcomeSteps';
-import PreviewNote from '@/components/ui/PreviewNote';
 import { STORE_KEYS, readList } from '@/lib/local-store';
 import { INSIDERS_PRICE_LABEL, referral, type InsiderSignUp } from '@/data/insiders';
 
@@ -45,11 +44,6 @@ export default function WelcomeView() {
             {joined ? (
               <>
                 <p className="t-body-lg text-ink">Here&apos;s what happens next.</p>
-                <div className="mt-2 rounded-md bg-white px-3 py-2">
-                  <PreviewNote>
-                    No payment was taken and no email has been sent. Your details are saved in this browser only.
-                  </PreviewNote>
-                </div>
               </>
             ) : (
               <>
@@ -71,7 +65,6 @@ export default function WelcomeView() {
           <InsiderCard member={member ?? null} className="max-w-[400px]" />
         </div>
       </section>
-
       {joined && (
         <>
           <section aria-label="What happens next">
@@ -79,7 +72,6 @@ export default function WelcomeView() {
               <WelcomeSteps member={member ?? null} />
             </div>
           </section>
-
           <section aria-labelledby="refer-title" className="bg-blush-soft">
             <div className="container-site flex flex-col items-start gap-3 py-10 lg:py-20">
               <h2 id="refer-title" className="t-h3 text-ink">

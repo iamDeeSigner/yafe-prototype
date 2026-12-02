@@ -1,7 +1,6 @@
 'use client';
 
 import { useId, useState, type FormEvent } from 'react';
-import PreviewNote from '@/components/ui/PreviewNote';
 import { STORE_KEYS, readList, writeValue } from '@/lib/local-store';
 
 // Figma component "Sign-up field": email + one primary button. Used for the
@@ -79,9 +78,7 @@ export default function SignUpField({
     return (
       <div role="status" className={className}>
         <p className={`t-body ${msgTone}`}>{doneMessage}</p>
-        <PreviewNote onDark={onDark} onTint={onTint} className="mt-2">
-          Saved in this browser only, until our mailing list is connected.
-        </PreviewNote>
+        
       </div>
     );
   }

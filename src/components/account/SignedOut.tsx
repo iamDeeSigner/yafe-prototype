@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import StateScreen from '@/components/states/StateScreen';
-import PreviewNote from '@/components/ui/PreviewNote';
 import { STORE_KEYS } from '@/lib/local-store';
 import { writeStored } from './useStored';
 
@@ -81,9 +80,7 @@ export default function SignedOut({ justSignedOut = false, onSignIn }: { justSig
           <button type="submit" className="btn btn-primary btn-block">
             Sign in <span className="btn-arrow" aria-hidden="true">→</span>
           </button>
-          <div id={`${id}-note`}>
-            <PreviewNote>No password and no email yet: your address is remembered in this browser only.</PreviewNote>
-          </div>
+          
         </form>
       </StateScreen>
     </div>

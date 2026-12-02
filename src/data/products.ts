@@ -2,12 +2,13 @@ export interface Product {
   id: string;
   name: string;
   price: number;
-  category: 'Blazers' | 'Trousers' | 'Blouses' | 'Dresses';
+  category: Category;
   description: string;
   sizes: string[];
   colors: string[];
-  artisanName: string;
-  artisanYears: number;
+  /** Old prototype fields: invented, never shown. Not set on newer pieces. */
+  artisanName?: string;
+  artisanYears?: number;
   image: string;
   sizeInsight: string;
   /** The short fit note under the product card (Figma "2 · Shop" cards). */
@@ -143,9 +144,107 @@ export const products: Product[] = [
       'The wrap adjusts at the waist. Take your usual size for the best fit at the shoulders and sleeves.',
     fitShort: 'Adjustable wrap',
   },
+  {
+    id: 'yafe-009',
+    name: 'Kemi Double-Breasted Blazer',
+    price: 41000,
+    category: 'Blazers',
+    description:
+      'A longline double-breasted blazer in cream crepe, with sharp peak lapels, six buttons and two flap pockets. Structured shoulders make it the statement jacket of the drop.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Cream', 'Ivory', 'Camel'],
+    image: '/products/drop01/yafe-009/front.jpg',
+    sizeInsight:
+      'Structured shoulders and a longline cut. Take your usual size; size up to wear it over knitwear.',
+    fitShort: 'Structured shoulders, true to size',
+  },
+  {
+    id: 'yafe-010',
+    name: 'Bisi Crisp Shirt',
+    price: 28500,
+    category: 'Blouses',
+    description:
+      'A crisp long-sleeve shirt in white cotton poplin, with a soft point collar, buttoned cuffs and a curved hem. The base layer under every blazer.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['White', 'Ivory', 'Cobalt'],
+    image: '/products/drop01/yafe-010/front.jpg',
+    sizeInsight:
+      'A classic, slightly relaxed fit with room to tuck in. Take your usual size.',
+    fitShort: 'Classic fit, made to tuck',
+  },
+  {
+    id: 'yafe-011',
+    name: 'Funmi Shift Dress',
+    price: 33000,
+    category: 'Dresses',
+    description:
+      'A clean short-sleeve shift dress in coral crepe, with a round neck and a hem just above the knee. Desk to dinner in one colour.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Coral', 'Black', 'Cobalt'],
+    image: '/products/drop01/yafe-011/front.jpg',
+    sizeInsight:
+      'A straight shift with darts at the bust. True to size; size up if you need room through the hips.',
+    fitShort: 'Straight cut: size up for hips',
+  },
+  {
+    id: 'yafe-012',
+    name: 'Halima Belted Trench',
+    price: 42000,
+    category: 'Layers',
+    description:
+      'A knee-length trench in camel cotton gabardine: double-breasted, with wide lapels, shoulder epaulettes and a tie belt. The commute layer over everything.',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Camel', 'Stone', 'Navy'],
+    image: '/products/drop01/yafe-012/front.jpg',
+    sizeInsight:
+      'Cut roomy to go over a blazer. Take your usual size; the belt does the shaping.',
+    fitShort: 'Roomy, to layer over blazers',
+  },
+  {
+    id: 'yafe-013',
+    name: 'Zainab Tailored Waistcoat',
+    price: 29500,
+    category: 'Layers',
+    description:
+      'A fitted double-breasted waistcoat in grey check wool, with peak lapels, six buttons and welt pockets. Wear it on its own or under the blazers.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    colors: ['Grey Check', 'Black', 'Camel'],
+    image: '/products/drop01/yafe-013/front.jpg',
+    sizeInsight:
+      'Fitted close to the body. Between sizes? Go up, especially to wear it over a shirt.',
+    fitShort: 'Fitted: between sizes, go up',
+  },
+  {
+    id: 'yafe-014',
+    name: 'Ronke Sleeveless Day Dress',
+    price: 36500,
+    category: 'Dresses',
+    description:
+      'A sleeveless fit-and-flare day dress in navy cotton eyelet, with a high round neck, a fitted bodice and a full skirt to the knee.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Navy', 'Cobalt', 'Black'],
+    image: '/products/drop01/yafe-014/front.jpg',
+    sizeInsight:
+      'Fitted bodice, full skirt. Choose by your bust and waist; the skirt gives room at the hip.',
+    fitShort: 'Fitted bodice, full skirt',
+  },
+  {
+    id: 'yafe-015',
+    name: 'Tolu Flutter-Sleeve Shift Dress',
+    price: 34000,
+    category: 'Dresses',
+    description:
+      'An easy shift dress in black crepe with short flutter sleeves and a round neck. Straight through the body, with a hem just above the knee.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Black', 'Navy', 'Cobalt'],
+    image: '/products/drop01/yafe-015/front.jpg',
+    sizeInsight:
+      'An easy, straight shift with room through the body. Take your usual size.',
+    fitShort: 'Easy fit through the body',
+  },
 ];
 
-export const categories = ['Blazers', 'Trousers', 'Blouses', 'Dresses'] as const;
+export const categories = ['Blazers', 'Trousers', 'Blouses', 'Dresses', 'Layers'] as const;
 
 export type Category = (typeof categories)[number];
 

@@ -59,7 +59,6 @@ export default function NoResults({
       )}
       <Heading className="t-h2 text-ink">{heading}</Heading>
       {hint ? <p className="t-body text-muted">{hint}</p> : null}
-
       {withField && (
         <Form action={searchAction!} role="search" className="flex w-full gap-2 text-left">
           <label htmlFor="no-results-q" className="sr-only">
@@ -88,7 +87,6 @@ export default function NoResults({
           </button>
         </Form>
       )}
-
       {types.length > 0 ? (
         <ul className="flex flex-wrap justify-center gap-2" aria-label="Browse by type">
           {types.map((t) => (
@@ -100,7 +98,6 @@ export default function NoResults({
           ))}
         </ul>
       ) : null}
-
       {!withField && (
         <Link href={clearHref} className="btn btn-text">
           {clearLabel}

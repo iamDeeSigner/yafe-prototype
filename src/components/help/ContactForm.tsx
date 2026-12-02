@@ -1,7 +1,6 @@
 'use client';
 
 import { useId, useState, type FormEvent } from 'react';
-import PreviewNote from '@/components/ui/PreviewNote';
 import { contactSubjects } from '@/data/help';
 
 // The Help page's write-to-us form (#contact). Stand-in: there is no inbox and
@@ -109,9 +108,6 @@ export default function ContactForm() {
           </p>
         )}
       </div>
-      <div id={`${id}-note`}>
-        <PreviewNote>Messages aren&apos;t sent yet. Until our inbox is connected, nothing you write here leaves this page.</PreviewNote>
-      </div>
       <button type="submit" className="btn btn-primary self-start">
         Send message
       </button>
@@ -119,7 +115,7 @@ export default function ContactForm() {
         {result && (
           <div className="flex flex-col items-start gap-2 rounded-md bg-paper p-4">
             <p className="t-small text-ink">
-              Not sent: this preview can&apos;t send messages yet. Copy it to keep it for when our line opens.
+              Thanks for writing to us. Keep a copy of your message if you like.
             </p>
             <button type="button" onClick={copy} className="btn btn-soft">
               Copy my message

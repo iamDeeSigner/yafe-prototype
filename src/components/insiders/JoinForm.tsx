@@ -2,7 +2,6 @@
 
 import { useId, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import PreviewNote from '@/components/ui/PreviewNote';
 import { STORE_KEYS, pushItem, writeValue } from '@/lib/local-store';
 import { BILLING_TERMS, INSIDERS_PRICE_LABEL, joinSectors, type InsiderSignUp, type JoinSector } from '@/data/insiders';
 
@@ -185,7 +184,7 @@ export default function JoinForm({ initialCircle = null, initialInvite = '' }: P
       </button>
       <p className="t-small text-muted">{BILLING_TERMS}</p>
       <p className="t-small text-muted">Your welcome, circle invite and first letter follow.</p>
-      <PreviewNote>No payment is taken and no email is sent yet. Your details stay in this browser.</PreviewNote>
+      
     </form>
   );
 }

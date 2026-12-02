@@ -141,7 +141,7 @@ export function getHelpGroups(): HelpGroup[] {
         },
         {
           q: 'How can I pay?',
-          a: 'By card, bank transfer or USSD, chosen at checkout. On this preview site, orders are test orders and no money is taken.',
+          a: 'By card, bank transfer or USSD, chosen at checkout.',
         },
       ],
     },

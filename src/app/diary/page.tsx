@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PersonPhoto from '@/components/diary/PersonPhoto';
 import DiarySignUp from '@/components/diary/DiarySignUp';
-import PreviewNote from '@/components/ui/PreviewNote';
 import SignUpField from '@/components/ui/SignUpField';
 import Icon from '@/components/ui/Icon';
 import { episodes, essayMeta, listenMinutes, moreEssays, thisMonth } from '@/data/diary';
@@ -52,7 +51,7 @@ export default function DiaryPage() {
                 Read the essay <span className="btn-arrow" aria-hidden="true">→</span>
               </Link>
             </div>
-            <PreviewNote>The Diary will also go out on Substack, but it isn&apos;t there yet.</PreviewNote>
+            
           </div>
         </div>
       </section>
@@ -130,9 +129,7 @@ export default function DiaryPage() {
               </li>
             ))}
           </ul>
-          <PreviewNote onDark>
-            Episodes aren&apos;t recorded yet. Each page has the conversation in writing, and Play reads it aloud.
-          </PreviewNote>
+          
         </div>
       </section>
 

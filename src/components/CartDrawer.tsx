@@ -250,7 +250,6 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
       onClose={handleDialogClose}
     >
       <div className="bag-dim" onClick={onClose} aria-hidden="true" />
-
       <div className="bag-panel">
         {/* Top: title and close (Figma "Top", 40 px). */}
         <div className="flex h-10 shrink-0 items-center justify-between">
@@ -267,11 +266,9 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
             <Icon name="close" />
           </button>
         </div>
-
         <p className="sr-only" role="status" aria-live="polite">
           {status}
         </p>
-
         {hasItems || ghosts.length > 0 ? (
           <>
             <div className="bag-scroll flex flex-col gap-5">
@@ -324,9 +321,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                   ),
                 )}
               </ul>
-
               {look.length > 0 && <SuggestedPieces title="Complete the look" pieces={look} onAdded={onAdded} onNavigate={onClose} />}
-
               <button type="button" onClick={onClose} className="btn btn-text -my-[15px] self-start">
                 Continue shopping
               </button>
@@ -338,7 +333,6 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 .
               </p>
             </div>
-
             {/* Pinned: subtotal, delivery line and Checkout. */}
             {hasItems && (
               <div className="flex shrink-0 flex-col gap-5">
@@ -416,7 +410,6 @@ function BagLine({
             {item.quantity > 1 && `${formatPrice(item.price)} each`}
           </p>
         )}
-
         {/* Size and quantity. 44 px targets; the negative margin keeps the rhythm. */}
         <div className="-mt-[11px] flex items-center justify-between gap-3">
           {/* The visible "Size M ▾" with the native picker laid over it. */}
@@ -470,7 +463,6 @@ function BagLine({
             </button>
           </div>
         </div>
-
         <div className="-mb-[11px] -mt-1.5 flex items-center gap-5">
           <button type="button" onClick={onRemove} className="btn btn-text" aria-label={`Remove ${item.name}, size ${item.size}`}>
             Remove

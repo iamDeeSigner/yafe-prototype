@@ -32,7 +32,6 @@ export default function HelpPage() {
         whatsapp={{ label: live ? cta.label : 'Write to us', href: live ? whatsappHref('Hi YAFE, I have a question.') : '#contact' }}
         groups={getHelpGroups()}
       />
-
       {/* Still stuck: the contact section */}
       <section id="contact" aria-labelledby="contact-title" className={`${anchor} bg-blush-soft`}>
         <div className="container-site grid gap-8 py-8 lg:grid-cols-2 lg:gap-16 lg:py-16">

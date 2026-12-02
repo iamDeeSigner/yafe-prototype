@@ -48,7 +48,6 @@ Component classes: `.btn` + `.btn-primary` / `.btn-soft` / `.btn-text` (add `<sp
 - `src/data/site.ts`: `mainNav`, `footerNav`, `whatsappHref(message)` (no WhatsApp number yet: it opens `/help#contact`), `NEXT_DROP` (Drop 02, **provisional** date 6 March 2027, 9 am Lagos; `NEXT_DROP.provisional` is true) and `formatDropDate()`. Wherever you show the date, say "Provisional date" while `provisional` is true.
 - `src/data/people.ts`: `personPhoto(slot)` → `{ src, width, height, alt, credit, source, origin, focus }` for every photo of a person. Slots: `founder`, `story`, `customer-1…4`, `diary-1…6`, `voice-1…2`, `event-1…3`, `insider-1…2`. Use `next/image` with `fill` + `sizes` (or width/height), and `style={{ objectPosition: photo.focus }}` on tight crops.
 - `src/data/standins.ts`: the list of stand-ins (see below). `src/lib/local-store.ts`: `STORE_KEYS`, `readList`, `pushItem`, `readValue`, `writeValue`, `StoredOrder`. Use these keys, never your own.
-- `@/components/ui/PreviewNote`: `<PreviewNote>No card is charged.</PreviewNote>`: the one way to label a stand-in (links to `/preview`).
 
 ## Images
 
@@ -60,7 +59,7 @@ Component classes: `.btn` + `.btn-primary` / `.btn-soft` / `.btn-text` (add `<sp
 
 ## Stand-ins for services that aren't connected yet (the user's decision, 2 Dec)
 
-Anything that needs another service gets a simple, working stand-in, labelled with `<PreviewNote>`. Never fake the real thing (no card number fields, no "email sent" when none is). Full list in `src/data/standins.ts`; the lead builds `/preview`, which explains them all.
+Anything that needs another service gets a simple, working stand-in. **No "Preview" labels and no explanation page (owner, 2 Dec night): the site reads as the real thing.** Never add card number fields. The list of stand-ins is in `docs/site/STATUS-site-build.md`.
 
 | Need | Stand-in | Owner |
 |---|---|---|
@@ -76,7 +75,7 @@ Anything that needs another service gets a simple, working stand-in, labelled wi
 
 ## Fictional content, no "Sample" labels (the owner's decision, 2 Dec, night)
 
-The owner doesn't want to see "Sample" anywhere real content belongs. Every placeholder becomes complete, believable **fictional** content, with no visible label. One disclosure covers the whole site: the footer link "About this preview site" → `/preview` says the people, stories, events and demo account are fictional.
+The owner doesn't want to see "Sample" anywhere real content belongs. Every placeholder becomes complete, believable **fictional** content, with no visible label. There is no on-site disclosure (owner's decision).
 
 - **Remove every visible "Sample"/"sample"**: pills, eyebrow suffixes ("· sample"), "(sample)", "Sample photo" tags, "SAMPLE CARD", "Sample area, not a real address", "This essay isn't written yet".
 - **Write it for real.** Essays in full (600–900 words, YAFE voice: `docs/brand/BRAND-CORE.md`). Voice episodes with full show notes and a written conversation (the player reads it aloud). Events with titles, hosts, dates (Jan–May 2027; Drop 02 is 6 March 2027) and a Lagos area ("a studio in Ikoyi"). The demo account's past order is a delivered order with an address.

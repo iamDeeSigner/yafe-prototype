@@ -10,13 +10,14 @@ The owner's correction: the site must be **built from the Figma "Screens · v1" 
 - Built from Figma (six parallel builders, all done 2 Dec evening): Home (new hero kept, Figma sections below) + Waitlist + Our story · Shop + Product · Fit quiz + Rate your fit + Drops · Insiders ×4 + Diary ×3 · Bag + Checkout + Saved · Account + Order tracking + Help + states + redirects. Every route: 200, one h1, no console errors, no sideways scroll at 390 and 1440; tsc and eslint clean; production build passes.
 - Mobbin research done: `docs/site/MOBBIN-NOTES.md` (21 page groups, top-10 list). The builders are applying the must/should changes now.
 - Best Practices review done (all 837 rules: 339 pass, 118 broke, 323 don't apply, 57 couldn't check) and every break fixed except the open items in `docs/site/BEST-PRACTICES-REVIEW.md`. Re-checked after the fixes: types, lint, a production build, and all 28 pages at 390 and 1440 (one h1, no console errors, no sideways scroll).
-- Placeholder content is now fiction with no "Sample" labels (owner, 2 Dec night); /preview carries the one disclosure, plus a Privacy section.
+- Placeholder content is now fiction with no "Sample" labels, and no "Preview" labels or /preview page either (owner, 2 Dec night).
+- The shop has all **15 generated Drop 01 pieces** (it had only the old prototype's 8). New category "Layers" (trench, waistcoat) takes the quiz's blazer size. Prices for the 7 new pieces were set by Claude inside the existing ₦28,500–₦42,000 range: Kemi ₦41,000, Bisi ₦28,500, Funmi ₦33,000, Halima ₦42,000, Zainab ₦29,500, Ronke ₦36,500, Tolu ₦34,000 (owner to confirm).
 - Next: Tolani's real photo for the founder spot; confirm the "to confirm" facts (delivery fees, cut-off, Insiders billing, Drop 02 date, WhatsApp number); a usability test with five women like Amaka (UX-099).
 - Quality comments widget (Quality, `embed.usequality.app`) added to every page's head and deployed on 2 Dec (commit de8d9c2). No CSP exists, so nothing else was needed. Its launcher is a 114 px iframe in the bottom-right corner, so the chat button now stacks above it (`--chat-right` / `--chat-bottom` in `globals.css`). Set them back to 16 px when Quality comes off.
 
 ### Gaps, handled with stand-ins (owner's decision, 2 Dec evening)
 
-Every part that needs a service we don't have yet works in a simple way and carries a **Preview** label that links to `/preview` ("About this preview site", linked from the footer). The list is `src/data/standins.ts`; what the stand-ins save stays in the visitor's browser (`src/lib/local-store.ts`), and `/preview` can clear it.
+Every part that needs a service we don't have yet works in a simple way and stays in the visitor's browser (`src/lib/local-store.ts`). **Owner's decision (2 Dec, night): no "Preview" labels and no explanation page** — the site reads as the real thing (checkout says "Place order"). The table below is the record of what's stood in.
 
 | Gap | Stand-in now | To make it real |
 |---|---|---|

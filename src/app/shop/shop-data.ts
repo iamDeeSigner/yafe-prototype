@@ -8,7 +8,7 @@ import { sizeForCategory } from '@/data/fit-quiz';
 export const SIZE_SCALE = ['XS', 'S', 'M', 'L', 'XL', 'XXL'] as const;
 
 /** The order of the type chips in Figma "2 · Shop". */
-export const TYPE_ORDER: Category[] = ['Blazers', 'Blouses', 'Trousers', 'Dresses'];
+export const TYPE_ORDER: Category[] = ['Blazers', 'Blouses', 'Trousers', 'Dresses', 'Layers'];
 
 /** Her size from the fit quiz for this kind of piece (one helper for every
  *  page: sizeForCategory in src/data/fit-quiz.ts). It doesn't snap to the
@@ -96,6 +96,15 @@ const GARMENT_WORDS: Record<string, Category> = {
   dresses: 'Dresses',
   gown: 'Dresses',
   gowns: 'Dresses',
+  layer: 'Layers',
+  layers: 'Layers',
+  coat: 'Layers',
+  coats: 'Layers',
+  trench: 'Layers',
+  waistcoat: 'Layers',
+  waistcoats: 'Layers',
+  vest: 'Layers',
+  gilet: 'Layers',
 };
 
 const words = (s: string) => fold(s).split(/[^a-z0-9]+/).filter(Boolean);
@@ -149,9 +158,16 @@ const LOOKS: Record<string, string[]> = {
   'yafe-003': ['yafe-006', 'yafe-007', 'yafe-005', 'yafe-004'],
   'yafe-004': ['yafe-006', 'yafe-005', 'yafe-007', 'yafe-003'],
   'yafe-005': ['yafe-006', 'yafe-004', 'yafe-008', 'yafe-001'],
-  'yafe-006': ['yafe-004', 'yafe-005', 'yafe-003', 'yafe-007'],
-  'yafe-007': ['yafe-005', 'yafe-004', 'yafe-003', 'yafe-006'],
+  'yafe-006': ['yafe-010', 'yafe-005', 'yafe-013', 'yafe-012'],
+  'yafe-007': ['yafe-010', 'yafe-009', 'yafe-013', 'yafe-005'],
   'yafe-008': ['yafe-005', 'yafe-001', 'yafe-002', 'yafe-004'],
+  'yafe-009': ['yafe-010', 'yafe-006', 'yafe-013', 'yafe-007'],
+  'yafe-010': ['yafe-009', 'yafe-006', 'yafe-013', 'yafe-012'],
+  'yafe-011': ['yafe-009', 'yafe-012', 'yafe-005', 'yafe-001'],
+  'yafe-012': ['yafe-010', 'yafe-006', 'yafe-015', 'yafe-008'],
+  'yafe-013': ['yafe-010', 'yafe-006', 'yafe-009', 'yafe-007'],
+  'yafe-014': ['yafe-009', 'yafe-012', 'yafe-005', 'yafe-001'],
+  'yafe-015': ['yafe-012', 'yafe-009', 'yafe-005', 'yafe-013'],
 };
 
 export function completeTheLook(id: string): Product[] {

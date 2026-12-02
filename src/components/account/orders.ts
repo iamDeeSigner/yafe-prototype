@@ -115,12 +115,7 @@ function detailsOf(order: StoredOrder, method: string): OrderView['details'] {
   return {
     deliverTo: [order.name?.trim(), d.address?.trim(), place, phoneLine(order.phone)].filter((l): l is string => Boolean(l)),
     method,
-    // Test orders say so; the demo account's past order reads as paid.
-    payment: (order as { fictional?: boolean }).fictional
-      ? paid || 'Card'
-      : paid
-        ? `${paid} · test order, nothing charged`
-        : 'Test order, nothing charged',
+    payment: paid || 'Card',
   };
 }
 

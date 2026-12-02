@@ -7,7 +7,6 @@ import { products, getProductById } from '@/data/products';
 import { fitQuizQuestions, computeFit, fitReasons, pickForFit, sizeForProduct, isCutIn, type QuizAnswers } from '@/data/fit-quiz';
 import ProductCard from '@/components/ProductCard';
 import GlowBlock from '@/components/ui/GlowBlock';
-import PreviewNote from '@/components/ui/PreviewNote';
 import Icon from '@/components/ui/Icon';
 
 // Figma row "4 · Fit quiz": Start (54:1590 / 54:1529), Question (54:1700 /
@@ -217,7 +216,6 @@ export default function FitQuizFlow({ returnTo }: { returnTo: ReturnTo | null })
           style={{ transform: `scaleX(${(index + 1) / TOTAL})` }}
         />
       </div>
-
       <form onSubmit={next} noValidate className="flex flex-1 flex-col">
         <div key={q.id} className="mx-auto w-full max-w-[688px] flex-1 px-6 pb-6 pt-8 motion-safe:animate-[stagger-in_240ms_var(--ease-out)_both] lg:pt-24">
           <fieldset aria-describedby={describedBy}>
@@ -251,7 +249,6 @@ export default function FitQuizFlow({ returnTo }: { returnTo: ReturnTo | null })
             {error ?? ''}
           </p>
         </div>
-
         <div className="mx-auto flex w-full max-w-[688px] items-center gap-3 px-6 pb-8 pt-4 lg:justify-between lg:pb-16">
           <button type="button" onClick={back} className="btn btn-soft flex-1 lg:flex-none">
             Back
@@ -432,9 +429,8 @@ function Result({
             </div>
           )}
           <p className="t-small text-ink">
-            It&apos;s saved in this browser, and your size now shows on every piece in the shop.
+            It&apos;s saved, and your size now shows on every piece in the shop.
           </p>
-          <PreviewNote onTint>Our own quiz stands in for a sizing partner for now. Your answers stay in this browser.</PreviewNote>
           {returnTo ? (
             <>
               {/* Started from a piece: going back to it is the main action. */}
@@ -469,7 +465,6 @@ function Result({
             </button>
           </div>
         </div>
-
         <div className="flex flex-1 flex-col gap-5">
           <h2 className="t-h3 text-ink">Fit notes for Drop 01</h2>
           <ul className="flex flex-col gap-5">
@@ -494,7 +489,6 @@ function Result({
           </ul>
         </div>
       </div>
-
       <div className="mt-10 flex flex-col gap-4 lg:mt-16 lg:gap-8">
         <h2 className="font-serif text-[24px] leading-[1.2] text-ink lg:text-[40px] lg:leading-[1.15]">Picked for your fit</h2>
         <ul className="hide-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto px-[var(--gutter)] pb-2 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0">

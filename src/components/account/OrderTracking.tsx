@@ -6,7 +6,6 @@ import { useSearchParams } from 'next/navigation';
 import { formatPrice } from '@/data/products';
 import { isWhatsappLive, whatsappHref } from '@/data/site';
 import { STORE_KEYS, type StoredOrder } from '@/lib/local-store';
-import PreviewNote from '@/components/ui/PreviewNote';
 import StateScreen from '@/components/states/StateScreen';
 import { firstName, knownName, type Account, type SignUp } from './holder';
 import { allOrders, toOrderView, type OrderView } from './orders';
@@ -73,7 +72,7 @@ export default function OrderTracking({ id }: { id: string }) {
           title="We can't find that order"
           body={
             <p>
-              {`Order ${id} isn't in this browser. Test orders are kept in the browser they were placed in, so try the one you checked out on.`}
+              {`We can't find order ${id}. Check the number in your order confirmation, or ask us and we'll look it up.`}
             </p>
           }
         >
@@ -100,7 +99,6 @@ export default function OrderTracking({ id }: { id: string }) {
   return (
     <div>
       {thanks && <PlacedThanks view={view} name={order.name?.trim() || name} live={live} />}
-
       {/* Order */}
       <header className="container-site flex flex-col items-start gap-2 pb-8 pt-8 lg:pb-16 lg:pt-16">
         <Link href="/account#orders" className="btn btn-text -my-[15px]">
@@ -110,7 +108,6 @@ export default function OrderTracking({ id }: { id: string }) {
         <Status className={thanks ? 't-h2' : 't-h1'}>{view.status}</Status>
         <p className="t-body-lg text-muted">{view.summary}</p>
       </header>
-
       {/* Progress: dots joined by a line, cobalt up to the current step, grey after */}
       <section aria-label="Progress" className="container-site pb-8 lg:pb-16">
         <ol className="flex flex-col lg:flex-row">
@@ -149,11 +146,7 @@ export default function OrderTracking({ id }: { id: string }) {
             );
           })}
         </ol>
-        <PreviewNote className="mt-6">
-          Progress is worked out from the time the order was placed. Live tracking comes with our delivery partner.
-        </PreviewNote>
       </section>
-
       {/* WhatsApp updates, and help that starts from the order */}
       <section aria-label="Updates and help" className="bg-mist">
         <div className="container-site flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:gap-16 lg:py-16">
@@ -190,7 +183,6 @@ export default function OrderTracking({ id }: { id: string }) {
           </div>
         </div>
       </section>
-
       {/* In this order */}
       <section aria-labelledby="items-title" className="container-site flex flex-col gap-4 py-8 lg:py-16">
         <h2 id="items-title" className="t-h3">
@@ -233,7 +225,6 @@ export default function OrderTracking({ id }: { id: string }) {
           </div>
         </dl>
       </section>
-
       {/* Delivery details, as chosen at checkout */}
       <section aria-labelledby="details-title" className="container-site flex flex-col gap-4 pb-8 lg:pb-16">
         <h2 id="details-title" className="t-h3">
@@ -265,7 +256,6 @@ export default function OrderTracking({ id }: { id: string }) {
         </dl>
         {!view.delivered && <p className="t-small text-muted">We&apos;ll ask how it fits once it arrives.</p>}
       </section>
-
       {/* Rate your fit: only once the order counts as delivered */}
       {view.delivered && (
         <section aria-labelledby="rate-title" className="bg-blush-soft">
@@ -308,7 +298,7 @@ function PlacedThanks({ view, name, live }: { view: OrderView; name: string | nu
         <div className="flex flex-col items-start gap-3">
           <div className="flex w-full items-start justify-between gap-4">
             <div className="flex flex-col gap-3">
-              <p className="t-eyebrow text-cobalt">Test order placed</p>
+              <p className="t-eyebrow text-cobalt">Order placed</p>
               <h1 id="thanks-title" className="t-h1 text-ink">
                 {first ? (
                   <>
@@ -334,10 +324,6 @@ function PlacedThanks({ view, name, live }: { view: OrderView; name: string | nu
               </li>
             ))}
           </ol>
-          <PreviewNote className="mt-2 text-ink!">
-            This was a test order: nothing was charged, and nothing will be packed or sent. The steps below move on as a real
-            order would.
-          </PreviewNote>
         </div>
         <div aria-hidden="true" className="relative mx-auto hidden size-[320px] lg:block">
           <Image src="/brand/illustrations/shopping-bag.png" alt="" fill sizes="320px" className="object-contain" />

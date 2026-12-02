@@ -3,7 +3,7 @@
 // (slides 14 and 26). The plan gives no delivery fees and no same-day
 // cut-off time, so neither is shown: both are "to confirm", and the fees
 // come with the delivery partner.
-// Payment runs in test mode (see src/data/standins.ts, "payments"): the
+// Payment runs in test mode (see docs/site/STATUS-site-build.md, "Gaps", "payments"): the
 // customer picks a method, no card or bank details are asked for and
 // nothing is charged. The provider is "to confirm" in the plan.
 
@@ -100,5 +100,5 @@ export const paymentOptions: PaymentOption[] = [
 ];
 
 /** Figma's order-updates line, made true for now: neither email nor
- *  WhatsApp is connected yet (see src/data/standins.ts). */
+ *  WhatsApp is connected yet (see docs/site/STATUS-site-build.md, "Gaps"). */
 export const orderUpdatesLine = 'We’ll send order updates by email and WhatsApp once they’re connected.';

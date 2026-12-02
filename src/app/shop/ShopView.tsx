@@ -27,7 +27,7 @@ import {
 // Figma "2 · Shop" (desktop 36:279, phone 36:106), with the Mobbin layout
 // changes (docs/site/MOBBIN-NOTES.md, "Shop, with search"):
 // - type chips on one line that scroll sideways on phones;
-// - a thin bar under them, "8 pieces · Sort · Filter", pinned under the
+// - a thin bar under them, "15 pieces · Sort · Filter", pinned under the
 //   header while you scroll; Sort and Filter open a bottom sheet (phone) or a
 //   menu (desktop);
 // - Filter starts with Size, plus "In my size" when the fit quiz is done;
@@ -147,7 +147,6 @@ function ShopView(view: View) {
   return (
     <div className="container-site flex flex-col gap-5 pb-12 pt-12 lg:gap-8 lg:pb-16 lg:pt-16">
       <Title />
-
       <TypeChips category={category} onPick={(c) => go({ category: c })} />
       <ShopBar
           view={view}
@@ -159,7 +158,6 @@ function ShopView(view: View) {
           go={go}
         countFor={countFor}
       />
-
       {hasFit && (
         <p className="t-small -mt-1 text-muted lg:-mt-4">
           Showing your size ({mySizeLabel}) on the pieces cut in it ·{' '}
@@ -168,7 +166,6 @@ function ShopView(view: View) {
           </Link>
         </p>
       )}
-
       {list.length === 0 ? (
         <NoResults
           title="No pieces match these filters"
@@ -269,7 +266,7 @@ type BarProps = {
   countFor: (next: Partial<View>) => number;
 };
 
-/** "8 pieces · Sort · Filter", pinned under the floating header, with the applied filters under it. */
+/** "15 pieces · Sort · Filter", pinned under the floating header, with the applied filters under it. */
 function ShopBar({ view, count, filterCount, hasFit, mySizeLabel, mineOn, go, countFor }: BarProps) {
   const { q, sort, sizes } = view;
   const [open, setOpen] = useState<'sort' | 'filter' | null>(null);
@@ -426,7 +423,6 @@ function ShopBar({ view, count, filterCount, hasFit, mySizeLabel, mineOn, go, co
           </div>
         </div>
       </div>
-
       {applied.length > 0 && (
         <div className="hide-scrollbar -mx-(--gutter) flex items-center gap-2 overflow-x-auto px-(--gutter) pb-3 lg:mx-0 lg:flex-wrap lg:px-0">
           {applied.map((a) => (

@@ -8,7 +8,6 @@ import { getProductById, type Product } from '@/data/products';
 import { getProductView } from '@/data/images';
 import { demoOrder } from '@/data/account';
 import { STORE_KEYS, pushItem, type StoredOrder } from '@/lib/local-store';
-import PreviewNote from '@/components/ui/PreviewNote';
 
 // Figma row "13 · Rate your fit" (66:3466 desktop, 66:3333 phone). After an
 // order arrives she rates each piece: overall, by area, the size she'd take
@@ -214,7 +213,6 @@ export default function RateYourFitForm() {
           Thank you. That&apos;s every piece.
         </h1>
         <p className="t-body-lg text-muted">Your ratings help us tell the truth about how each piece runs.</p>
-        <PreviewNote>Ratings stay in this browser for now, until they&apos;re connected to our fit notes.</PreviewNote>
         <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:gap-6">
           <Link href="/shop" className="btn btn-primary w-full lg:w-auto">
             Shop the drop <span className="btn-arrow" aria-hidden="true">→</span>
@@ -259,7 +257,6 @@ export default function RateYourFitForm() {
       <p role="status" className="sr-only">
         {status}
       </p>
-
       <div className="flex flex-col gap-2">
         <p className="t-eyebrow text-coral-deep">Rate your fit</p>
         <h1 className="t-h1 text-ink">How does it fit?</h1>
@@ -267,7 +264,6 @@ export default function RateYourFitForm() {
           Order {order.id} · piece {pieceIndex + 1} of {order.pieces.length}
         </p>
       </div>
-
       <div className="flex flex-col gap-5">
         <div aria-hidden="true" className="h-1 overflow-hidden rounded-full bg-line">
           <div
@@ -275,7 +271,6 @@ export default function RateYourFitForm() {
             style={{ transform: `scaleX(${(pieceIndex + 1) / order.pieces.length})` }}
           />
         </div>
-
         <div className="flex items-center gap-4">
           <div className="relative h-[90px] w-[72px] shrink-0 overflow-hidden rounded-lg bg-wall">
             <Image src={getProductView(product.id, 'front')} alt="" fill sizes="72px" className="object-cover object-[50%_35%]" />
@@ -290,7 +285,6 @@ export default function RateYourFitForm() {
           </div>
         </div>
       </div>
-
       <fieldset aria-describedby={error ? `${uid}-error` : undefined}>
         <legend className="t-body-lg text-ink">Overall</legend>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -312,7 +306,6 @@ export default function RateYourFitForm() {
           {error ?? ''}
         </p>
       </fieldset>
-
       {offOverall ? (
         <fieldset>
           <legend className="t-body-lg text-ink">By area</legend>
@@ -339,7 +332,6 @@ export default function RateYourFitForm() {
           </fieldset>
         </div>
       )}
-
       <fieldset>
         <legend className="t-body-lg text-ink">Next time, would you take the same size?</legend>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -348,7 +340,6 @@ export default function RateYourFitForm() {
           ))}
         </div>
       </fieldset>
-
       {/* Optional extras, folded (a fresh, closed row for each piece). */}
       <details key={product.id} className="accordion">
         <summary>Add a note or photo (optional)</summary>
@@ -366,7 +357,6 @@ export default function RateYourFitForm() {
               className="input"
             />
           </div>
-
           {/* Photo (optional): previewed here only. Nothing is uploaded. */}
           <div className="flex flex-col gap-3 rounded-lg border border-dashed border-line p-4">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
@@ -413,16 +403,12 @@ export default function RateYourFitForm() {
                 </div>
               </div>
             )}
-            {photo && <PreviewNote>Photos aren&apos;t sent anywhere yet. Yours stays on this screen and goes when you leave.</PreviewNote>}
           </div>
         </div>
       </details>
-
       <div className="flex flex-col gap-3">
         <p className="t-small text-muted">Your answers sharpen the fit notes for every woman who shops after you.</p>
-        <PreviewNote>Ratings stay in this browser for now, until they&apos;re connected to our fit notes.</PreviewNote>
       </div>
-
       {/* Pinned to the bottom on phones while she scrolls the form. */}
       <div className="sticky bottom-0 z-10 -mx-6 border-t border-line bg-paper px-6 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0">
         <button type="submit" className="btn btn-primary btn-block">

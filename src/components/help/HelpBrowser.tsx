@@ -121,7 +121,6 @@ export default function HelpBrowser({ intro, whatsapp, groups }: Props) {
           </Link>
         </div>
       </section>
-
       {/* Order help and topics: put away while searching, so results sit under the search */}
       {!searching && (
         <section aria-label="Help topics" className="container-site flex flex-col gap-3 pt-8 lg:gap-6 lg:pt-16">
@@ -143,7 +142,6 @@ export default function HelpBrowser({ intro, whatsapp, groups }: Props) {
           </ul>
         </section>
       )}
-
       {/* Questions, grouped by topic */}
       <section id="help-questions" aria-labelledby="questions-title" className="container-site flex flex-col gap-8 py-8 lg:gap-12 lg:py-16">
         <div className="flex flex-col gap-2">
@@ -158,7 +156,6 @@ export default function HelpBrowser({ intro, whatsapp, groups }: Props) {
               : ''}
           </p>
         </div>
-
         {searching && total === 0 && (
           <div className="flex flex-col items-start gap-2 rounded-lg border border-line p-6">
             <p className="t-body-lg">Try another word</p>
@@ -180,7 +177,6 @@ export default function HelpBrowser({ intro, whatsapp, groups }: Props) {
             </div>
           </div>
         )}
-
         {shown.map((g) => (
           <section key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className={`${anchor} flex flex-col gap-3`}>
             <div className="flex flex-col items-start gap-1.5">

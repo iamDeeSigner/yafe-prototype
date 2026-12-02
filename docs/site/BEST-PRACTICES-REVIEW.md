@@ -56,12 +56,12 @@ The 118 broken rules came from about 70 separate problems, because one problem o
 - **Duplicate sign-up forms** on a page, repeated podcast notes and a doubled eyebrow were removed. *(UX-256, UX-459)*
 - **"The rail"** led to two different places. It's now "the shop" everywhere. *(UX-334, UX-431)*
 - **Settings can now be turned off:** drop alerts, fit answers and the preview data. Wiping the preview data asks first. *(UX-159, UX-385, UX-082)*
-- **Privacy:** /preview now says what the site keeps in the browser, and it's linked from the footer as "Privacy". *(UX-549)*
+- **Privacy:** the account's "Your fit answers" lists what's kept and can delete it. *(UX-549)*
 
 ## Kept on purpose (the owner's decisions)
 
-- **Stock photos with fictional names** in "Worn to work, by you", the Diary and Voice. The reviewers flagged this as invented customer proof (UX-574). It stays by the owner's choice of 2 December, made knowing the Pexels and Unsplash licences don't allow implying a pictured model endorses YAFE. One disclosure on /preview covers the whole site.
-- **Stand-ins for services that aren't connected yet:** payments, sign-in, email, WhatsApp, event booking, podcast audio. They work simply and carry a "Preview" label (see /preview).
+- **Stock photos with fictional names** in "Worn to work, by you", the Diary and Voice. The reviewers flagged this as invented customer proof (UX-574). It stays by the owner's choice of 2 December, made knowing the Pexels and Unsplash licences don't allow implying a pictured model endorses YAFE. There is no on-site disclosure (see the next point).
+- **Stand-ins read as the real site** (owner's decision, 2 December, later the same night): payments, sign-in, email, WhatsApp, event booking and podcast audio work simply with no "Preview" labels, and the /preview explanation page and its footer links were removed, so the site reads fully real. The owner chose this knowing a visitor could believe an order, sign-up or message went through. The stand-ins are listed in `docs/site/STATUS-site-build.md`.
 
 ## Still open
 

@@ -9,7 +9,6 @@ import { insiderCode, insidersPlan, referral } from '@/data/account';
 import { nextMasterclass } from '@/data/insiders';
 import { isWhatsappLive, NEXT_DROP } from '@/data/site';
 import { STORE_KEYS, readList, writeValue, type StoredOrder } from '@/lib/local-store';
-import PreviewNote from '@/components/ui/PreviewNote';
 import SignUpField from '@/components/ui/SignUpField';
 import StateScreen from '@/components/states/StateScreen';
 import SignedOut from './SignedOut';
@@ -83,7 +82,6 @@ function SignedIn({ account, justSignedIn, onSignOut }: { account: Account; just
   const name = knownName(account, signups, storedOrders);
   const orders = allOrders(storedOrders, name).map((o) => ({ order: o, view: toOrderView(o, now) }));
   const latest = orders[0];
-  const hasTestOrders = orders.some((o) => !o.view.fictional);
   const lastAddress = orders.find((o) => o.order.delivery?.address)?.order.delivery;
   const alertSignup = (Array.isArray(signups) ? signups : []).find((s) => s.source === 'drop-alerts');
 
@@ -147,7 +145,6 @@ function SignedIn({ account, justSignedIn, onSignOut }: { account: Account; just
           </ul>
         </nav>
       </header>
-
       {/* Overview cards */}
       <section aria-label="Overview" className="container-site pb-8 lg:pb-16">
         <div className="grid items-start gap-6 lg:grid-cols-2">
@@ -173,7 +170,6 @@ function SignedIn({ account, justSignedIn, onSignOut }: { account: Account; just
               </Link>
             </div>
           </article>
-
           <article id="fit-profile" className="flex scroll-mt-28 flex-col items-start gap-2.5 rounded-lg bg-mist p-6 lg:scroll-mt-36">
             <h2 className="t-eyebrow text-cobalt">Fit profile</h2>
             {hasFit ? (
@@ -202,7 +198,6 @@ function SignedIn({ account, justSignedIn, onSignOut }: { account: Account; just
               {hasFit ? 'Retake the quiz' : 'Take the fit quiz'} <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
           </article>
-
           {/* Insiders: her join in this browser, or the way to join. */}
           <article className="flex flex-col items-start gap-2.5 rounded-lg bg-blush-soft p-6">
             <h2 className="t-eyebrow text-cobalt">Insiders</h2>
@@ -233,11 +228,9 @@ function SignedIn({ account, justSignedIn, onSignOut }: { account: Account; just
               </>
             )}
           </article>
-
           <ReferCard code={code} joined={friendsJoined} />
         </div>
       </section>
-
       {/* All orders (the "All orders" link lands here) */}
       <section id="orders" aria-labelledby="orders-title" className="container-site scroll-mt-28 py-8 lg:scroll-mt-36 lg:py-12">
         <h2 id="orders-title" className="t-h3">
@@ -269,9 +262,6 @@ function SignedIn({ account, justSignedIn, onSignOut }: { account: Account; just
             </li>
           ))}
         </ul>
-        {!hasTestOrders && (
-          <PreviewNote className="mt-4">Test orders you place at checkout show here, kept in this browser.</PreviewNote>
-        )}
         {wishlist.size > 0 && (
           <p className="t-small mt-6 text-muted">
             {wishlist.size} saved {wishlist.size === 1 ? 'piece' : 'pieces'} ·{' '}
@@ -281,7 +271,6 @@ function SignedIn({ account, justSignedIn, onSignOut }: { account: Account; just
           </p>
         )}
       </section>
-
       {/* Drop alerts: Figma "State · No alerts yet" (67:3812) when none */}
       <section id="alerts" aria-labelledby="alerts-title" className="container-site scroll-mt-28 py-8 lg:scroll-mt-36 lg:py-12">
         {alertSignup ? (
@@ -292,7 +281,6 @@ function SignedIn({ account, justSignedIn, onSignOut }: { account: Account; just
             <p className="t-small mt-2 text-muted">
               We&apos;ll email {alertSignup.email} the moment {NEXT_DROP.name} opens.
             </p>
-            <PreviewNote className="mt-3">Saved in this browser only. No email is sent until our mailing list is connected.</PreviewNote>
           </div>
         ) : (
           <div className="rounded-lg border border-line px-4 py-10 lg:py-12">
@@ -315,7 +303,6 @@ function SignedIn({ account, justSignedIn, onSignOut }: { account: Account; just
           </div>
         )}
       </section>
-
       {/* Settings */}
       <section aria-labelledby="settings-title" className="container-site py-8 lg:py-16">
         <h2 id="settings-title" className="t-h3">
@@ -338,9 +325,6 @@ function SignedIn({ account, justSignedIn, onSignOut }: { account: Account; just
             <summary>WhatsApp delivery updates{isWhatsappLive() ? ' · On' : ''}</summary>
             <div className="accordion-body">
               <p>We message you when an order leaves and when it arrives.</p>
-              {!isWhatsappLive() && (
-                <PreviewNote className="mt-2">Our WhatsApp line opens with the launch, so no messages are sent yet.</PreviewNote>
-              )}
             </div>
           </details>
           <DropAlertsSetting email={alertSignup?.email ?? null} />
@@ -349,9 +333,6 @@ function SignedIn({ account, justSignedIn, onSignOut }: { account: Account; just
             <summary>Password and sign-in</summary>
             <div className="accordion-body">
               <p>Signed in as {account.email}.</p>
-              <PreviewNote className="mt-2">
-                There&apos;s no password yet. In this preview, signing in just remembers your email in this browser.
-              </PreviewNote>
             </div>
           </details>
           <div>
@@ -398,9 +379,6 @@ function ReferCard({ code, joined }: { code: string; joined: number }) {
           <p className="t-small text-ink">
             Copy this link: <span className="select-all break-all">{link}</span>
           </p>
-        )}
-        {copied && (
-          <PreviewNote className="mt-1">Friends who join in this browser with your code count here. No credit is added in this preview.</PreviewNote>
         )}
       </div>
     </article>

@@ -37,7 +37,6 @@ export default function Footer() {
             </div>
           )}
         </div>
-
         <nav aria-label="Footer" className="flex flex-wrap gap-x-10 gap-y-8 lg:gap-x-[120px]">
           {footerNav.map((col) => (
             <div key={col.title} className="flex flex-col gap-1">
@@ -60,17 +59,8 @@ export default function Footer() {
             </div>
           ))}
         </nav>
-
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <p className="t-small">© 2026 YAFE · Made in Lagos, by women</p>
-          <div className="flex flex-wrap gap-x-6">
-            <Link href="/preview#privacy" className="t-small link-quiet inline-flex min-h-11 items-center text-paper/80 hover:text-paper">
-              Privacy
-            </Link>
-            <Link href="/preview" className="t-small link-quiet inline-flex min-h-11 items-center text-paper/80 hover:text-paper">
-              About this preview site
-            </Link>
-          </div>
         </div>
       </div>
     </footer>

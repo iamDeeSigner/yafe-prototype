@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import CheckoutView from './CheckoutView';
 
 // Figma "12 · Checkout": desktop 39:627, phone 39:530. One page; payments
-// run in test mode (stand-in "payments" in src/data/standins.ts).
+// run in test mode (stand-in "payments" in docs/site/STATUS-site-build.md, "Gaps").
 // /checkout?demo=payment-failed shows the "Payment failed" state (67:3729).
 
 export const metadata: Metadata = {

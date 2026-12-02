@@ -31,7 +31,6 @@ import {
   type PaymentOption,
 } from '@/data/checkout';
 import { STORE_KEYS, pushItem, readList, readValue, type StoredOrder } from '@/lib/local-store';
-import PreviewNote from '@/components/ui/PreviewNote';
 import EmptyBag from '@/components/states/EmptyBag';
 import PaymentFailed from '@/components/states/PaymentFailed';
 
@@ -65,7 +64,6 @@ import PaymentFailed from '@/components/states/PaymentFailed';
 // "Place test order" saves the order in this browser (STORE_KEYS.orders),
 // empties the bag and opens /account/orders/<id>?placed=1.
 
-const FAILED_DEMO_HREF = '/checkout?demo=payment-failed';
 const PHONE_QUERY = '(max-width: 1023px)';
 /** This tab's checkout details (sessionStorage), until an order is placed. */
 const DRAFT_KEY = 'yafe_checkout_draft';
@@ -408,7 +406,7 @@ export default function CheckoutView({ demo }: { demo?: string }) {
   if (placedId) {
     return (
       <div className="container-site flex min-h-[60vh] flex-col justify-center gap-4 py-16">
-        <h1 className="t-h2 text-ink">Test order {placedId} placed</h1>
+        <h1 className="t-h2 text-ink">Order {placedId} placed</h1>
         <p className="t-body text-muted">Nothing was charged. Opening your order now…</p>
         <Link href={`/account/orders/${placedId}?placed=1`} className="btn btn-text self-start">
           Open your order
@@ -443,7 +441,7 @@ export default function CheckoutView({ demo }: { demo?: string }) {
   });
 
   const total = formatPrice(cartTotal);
-  const action = failed ? 'Try again' : 'Place test order';
+  const action = failed ? 'Try again' : 'Place order';
   const toFix = tried ? FIELD_ORDER.filter((k) => errors[k]) : [];
   const inLagos = isLagos(fields.state);
   const wrongSizeLine = (
@@ -465,21 +463,18 @@ export default function CheckoutView({ demo }: { demo?: string }) {
       >
         <div className="flex flex-col gap-8 lg:col-start-1 lg:row-start-1 lg:gap-10">
           <h1 className="t-h1 text-ink">Checkout</h1>
-
           <p className="sr-only" role="alert">
             {alert}
           </p>
           <p className="sr-only" role="status">
             {status}
           </p>
-
           {failed && (
             <PaymentFailed
               onPayAnotherWay={goToPayment}
-              note={<PreviewNote onTint>Test mode: this is how a failed payment looks. Nothing was charged.</PreviewNote>}
+              note={null}
             />
           )}
-
           {/* Phone: the summary folded to one line. */}
           <div className="rounded-lg border border-line bg-white lg:hidden">
             <button
@@ -506,7 +501,6 @@ export default function CheckoutView({ demo }: { demo?: string }) {
               {wrongSizeLine}
             </div>
           </div>
-
           <Section
             n={1}
             id="contact"
@@ -526,7 +520,6 @@ export default function CheckoutView({ demo }: { demo?: string }) {
               {...fieldProps('phone')}
             />
           </Section>
-
           <Section
             n={2}
             id="address"
@@ -561,7 +554,6 @@ export default function CheckoutView({ demo }: { demo?: string }) {
               ))}
             </SelectField>
           </Section>
-
           <Section n={3} id="delivery" title="Delivery">
             <div role="radiogroup" aria-labelledby="co-delivery-h" className="flex flex-col gap-3.5">
               {deliveryOptions.map((o) => {
@@ -581,9 +573,7 @@ export default function CheckoutView({ demo }: { demo?: string }) {
                 );
               })}
             </div>
-            <PreviewNote>Delivery fees come with our delivery partner.</PreviewNote>
           </Section>
-
           <Section n={4} id="payment" title="Payment" sectionRef={paymentRef}>
             <div role="radiogroup" aria-labelledby="co-payment-h" className="flex flex-col gap-3.5">
               {paymentOptions.map((o) => (
@@ -599,24 +589,13 @@ export default function CheckoutView({ demo }: { demo?: string }) {
                 />
               ))}
             </div>
-            <PreviewNote>
-              Test mode: pick any method. No card or bank details are asked for.
-              {!failed && (
-                <>
-                  {' '}
-                  <Link href={FAILED_DEMO_HREF} className="link-quiet text-ink">
-                    Try the failed-payment screen
-                  </Link>
-                </>
-              )}
-            </PreviewNote>
             {codeOpen || fields.code ? (
               <TextField
                 label="Referral code"
                 autoComplete="off"
                 autoCapitalize="characters"
                 placeholder="Got a code from a friend? Add it here."
-                hint={fields.code.trim() ? 'Codes are checked once payments go live. In test mode no credit comes off.' : undefined}
+                hint={fields.code.trim() ? 'Your code is checked when you pay.' : undefined}
                 {...fieldProps('code')}
               />
             ) : (
@@ -626,7 +605,6 @@ export default function CheckoutView({ demo }: { demo?: string }) {
             )}
           </Section>
         </div>
-
         {/* One order button at the end of the form. Phone: pinned to the
             bottom while the form scrolls; its right side stays clear of the
             Quality launcher. */}
@@ -652,11 +630,7 @@ export default function CheckoutView({ demo }: { demo?: string }) {
             </span>
             <span className="t-small normal-case tracking-normal lg:text-[14px]">{total} + delivery</span>
           </button>
-          <div className="mt-2">
-            <PreviewNote>Test mode: no payment is taken.</PreviewNote>
-          </div>
         </div>
-
         {/* Desktop: the summary, pinned while the form scrolls. It comes
             after the Place button in the page, so Tab goes from the last
             field to the button. */}

@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Icon from '@/components/ui/Icon';
-import PreviewNote from '@/components/ui/PreviewNote';
 import { contactCta, isWhatsappLive, whatsappHref } from '@/data/site';
 
 // Figma component "WhatsApp button": on every page, bottom right. Expanded on
@@ -169,9 +168,7 @@ export default function WhatsAppButton() {
             </li>
           ))}
         </ul>
-        <PreviewNote className="mt-4">
-          Our WhatsApp line isn&apos;t live yet, so these open answers on this site.
-        </PreviewNote>
+        
       </div>
       <button
         ref={buttonRef}

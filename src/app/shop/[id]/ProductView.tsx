@@ -9,7 +9,6 @@ import { contactCta, isWhatsappLive, whatsappHref } from '@/data/site';
 import { useApp } from '@/context/AppContext';
 import ProductCard from '@/components/ProductCard';
 import SizeGone from '@/components/states/SizeGone';
-import PreviewNote from '@/components/ui/PreviewNote';
 import { SIZE_SCALE, completeTheLook, quizSizeFor, shopHref } from '../shop-data';
 
 // Figma "3 · Product" (desktop 38:453 + 38:523, phone 38:310 + 38:375), with
@@ -128,7 +127,6 @@ export default function ProductView({ productId }: { productId: string }) {
         <div className="lg:col-start-1 lg:row-start-1">
           <Gallery productId={product.id} name={product.name} colour={colour} />
         </div>
-
         {/* Details: on desktop they stay in place while the left side scrolls. */}
         <div className="flex flex-col gap-5 px-(--gutter) pb-6 pt-6 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:px-0 lg:py-0">
           <nav aria-label="Breadcrumb">
@@ -146,15 +144,12 @@ export default function ProductView({ productId }: { productId: string }) {
               </li>
             </ol>
           </nav>
-
           <div className="flex flex-col gap-2">
             <p className="t-eyebrow text-coral-deep">{product.category} · Drop 01</p>
             <h1 className="t-h1 text-wrap text-ink">{product.name}</h1>
             <p className="t-price text-ink">{formatPrice(product.price)}</p>
           </div>
-
           <p className="t-body text-muted">{firstSentence(product.description)}</p>
-
           {/* Colour: only the first is photographed, so only it can be chosen. */}
           <div className="flex flex-col gap-2.5">
             <p className="t-small text-ink">Colour: {colour}</p>
@@ -180,7 +175,6 @@ export default function ProductView({ productId }: { productId: string }) {
               </p>
             )}
           </div>
-
           {/* Size */}
           <div className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between">
@@ -249,7 +243,6 @@ export default function ProductView({ productId }: { productId: string }) {
               />
             )}
           </div>
-
           {/* Fit note */}
           <div className="flex flex-col items-start gap-2 rounded-lg bg-mist p-4">
             <p className="t-eyebrow text-cobalt">Fit note</p>
@@ -258,7 +251,6 @@ export default function ProductView({ productId }: { productId: string }) {
               Not sure? Find my fit <span className="btn-arrow">→</span>
             </Link>
           </div>
-
           {/* Actions */}
           <div ref={actionsRef} className="flex gap-2.5">
             <button type="button" onClick={addToBag} className="btn btn-primary flex-1">
@@ -277,7 +269,6 @@ export default function ProductView({ productId }: { productId: string }) {
           <p className="sr-only" aria-live="polite">
             {announce}
           </p>
-
           <p className="t-small text-ink">
             Questions about fit?{' '}
             <a
@@ -291,7 +282,6 @@ export default function ProductView({ productId }: { productId: string }) {
           <p className="t-small text-muted">
             Same-day delivery in Lagos, 24–48 hours nationwide. Delivery is extra; fees are still to confirm.
           </p>
-
           <div>
             <details className="accordion">
               <summary>Description</summary>
@@ -326,7 +316,6 @@ export default function ProductView({ productId }: { productId: string }) {
             </details>
           </div>
         </div>
-
         {/* Complete the look: under the photos on desktop, after the details on phones. */}
         <section
           aria-labelledby="complete-the-look"
@@ -352,7 +341,6 @@ export default function ProductView({ productId }: { productId: string }) {
         </section>
       </div>
       <div ref={endRef} aria-hidden="true" />
-
       {/* Phone: buying stays one tap away. The right side is kept clear of the
           Quality comments launcher (--quality-clear). */}
       <div
@@ -438,9 +426,6 @@ function Gallery({ productId, name, colour }: { productId: string; name: string;
       <p className="sr-only" aria-live="polite">
         {`Photo ${index + 1} of ${VIEWS.length}: ${VIEWS[index]?.label.toLowerCase() ?? ''}`}
       </p>
-      <PreviewNote className="w-full px-(--gutter) text-center lg:mt-3 lg:px-0 lg:text-left">
-        These photos are made from the Drop 01 designs. Studio photos come with the shoot.
-      </PreviewNote>
     </div>
   );
 }

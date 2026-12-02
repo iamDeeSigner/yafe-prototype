@@ -33,7 +33,6 @@ export default function DropsPage() {
         </div>
         <GlowBlock src="/brand/illustrations/blazer.png" size="large" className="hidden shrink-0 lg:block lg:w-[560px]" />
       </section>
-
       {/* In this drop */}
       <section aria-labelledby="in-this-drop" className="container-site flex flex-col gap-6 py-10 lg:py-20">
         <div className="flex items-end justify-between gap-6">
@@ -60,7 +59,6 @@ export default function DropsPage() {
           See all {products.length} in the shop <span className="btn-arrow" aria-hidden="true">→</span>
         </Link>
       </section>
-
       {/* How drops work */}
       <section id="how-drops-work" aria-labelledby="how-drops-work-title" className="container-site flex scroll-mt-[67px] flex-col gap-6 py-10 lg:scroll-mt-[93px] lg:py-20">
         <h2 id="how-drops-work-title" className="t-h3 text-ink">
@@ -83,7 +81,6 @@ export default function DropsPage() {
           ))}
         </ol>
       </section>
-
       {/* Past drops and planned Studio drops. Small text on the mist card is
           ink: muted falls under 4.5:1 there. */}
       <section aria-label="Past and Studio drops" className="container-site flex flex-col gap-6 py-10 lg:flex-row lg:py-20">

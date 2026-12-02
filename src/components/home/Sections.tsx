@@ -4,7 +4,6 @@ import Icon from '@/components/ui/Icon';
 import DropGrid from '@/components/home/DropGrid';
 import PersonFrame from '@/components/home/PersonFrame';
 import { products } from '@/data/products';
-import PreviewNote from '@/components/ui/PreviewNote';
 import { NEXT_DROP, formatDropDate, isWhatsappLive, whatsappHref } from '@/data/site';
 import { episodes, listenMinutes, nextEssay, readMinutes, thisMonth } from '@/data/diary';
 import { pieceShortName, wornToWork } from '@/data/worn-to-work';
@@ -270,9 +269,7 @@ export function OnTheJob() {
           <TextLink href={SHARE_PHOTO_HREF}>Share yours</TextLink>
         </div>
       ) : (
-        <div className="container-site mt-4 lg:mt-6">
-          <PreviewNote>Photo sharing opens with our WhatsApp line.</PreviewNote>
-        </div>
+        null
       )}
     </section>
   );

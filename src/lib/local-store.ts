@@ -1,5 +1,5 @@
 // What the preview site keeps in the visitor's browser while the real
-// services aren't connected (see src/data/standins.ts). One set of keys, so
+// services aren't connected (see docs/site/STATUS-site-build.md, "Gaps"). One set of keys, so
 // checkout, account, events and /preview read the same records.
 
 export const STORE_KEYS = {

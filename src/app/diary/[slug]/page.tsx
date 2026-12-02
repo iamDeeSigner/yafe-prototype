@@ -5,7 +5,6 @@ import ProductCard from '@/components/ProductCard';
 import PersonPhoto from '@/components/diary/PersonPhoto';
 import ShareButton from '@/components/diary/ShareButton';
 import DiarySignUp from '@/components/diary/DiarySignUp';
-import PreviewNote from '@/components/ui/PreviewNote';
 import { getProductById, type Product } from '@/data/products';
 import { essayMeta, essays, getEssay, nextEssay, readMinutes } from '@/data/diary';
 
@@ -53,7 +52,6 @@ export default async function EssayPage({ params }: { params: Promise<{ slug: st
             </div>
           </div>
         </header>
-
         {/* Hero photo */}
         <div className="container-site">
           <PersonPhoto
@@ -63,7 +61,6 @@ export default async function EssayPage({ params }: { params: Promise<{ slug: st
             preload
           />
         </div>
-
         {/* The essay */}
         <div className="container-site">
           <div className="t-body-lg measure mx-auto flex w-full flex-col gap-6 py-12">
@@ -85,7 +82,6 @@ export default async function EssayPage({ params }: { params: Promise<{ slug: st
           </div>
         </div>
       </article>
-
       {/* What she wore */}
       {pieces.length > 0 && (
         <section aria-labelledby="wore-title">
@@ -104,13 +100,11 @@ export default async function EssayPage({ params }: { params: Promise<{ slug: st
           </div>
         </section>
       )}
-
       {/* After the essay: Share again, and the next essay as a card */}
       <section aria-label="After the essay">
         <div className="container-site flex flex-col items-start gap-6 py-10 lg:py-20">
           <div className="flex flex-col items-start gap-3">
             <ShareButton title={`${essay.title} · The YAFE Diary`} />
-            <PreviewNote>The Diary isn&apos;t on Substack yet, so there&apos;s nowhere to comment for now.</PreviewNote>
           </div>
           {next && (
             <Link
@@ -133,7 +127,6 @@ export default async function EssayPage({ params }: { params: Promise<{ slug: st
           )}
         </div>
       </section>
-
       {/* One closing band: the Diary by email, with Insiders as the second option */}
       <section aria-labelledby="letter-title" className="bg-blush-soft">
         <div className="container-site flex flex-col items-start gap-4 py-10 lg:py-20">

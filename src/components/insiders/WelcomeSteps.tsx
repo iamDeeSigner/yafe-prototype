@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import ReservePlace from '@/components/insiders/ReservePlace';
 import SignUpField from '@/components/ui/SignUpField';
-import PreviewNote from '@/components/ui/PreviewNote';
 import { STORE_KEYS, pushItem, readList } from '@/lib/local-store';
 import { NEXT_DROP, formatDropDate, isWhatsappLive, whatsappHref } from '@/data/site';
 import { eventWhen, nextMasterclass, type InsiderSignUp } from '@/data/insiders';
@@ -64,7 +63,6 @@ export default function WelcomeSteps({ member }: { member: InsiderSignUp | null 
         <h2 className="t-h3 text-ink">The career-skills letter</h2>
         <p className="t-small text-muted">Arrives by email every month.</p>
       </li>
-
       <li className={card(whatsappOpened)}>
         <CardTop step="02 · Your circle" done={whatsappOpened ? 'Opened' : null} />
         <h2 className="t-h3 text-ink">Join your mentorship circle</h2>
@@ -97,7 +95,6 @@ export default function WelcomeSteps({ member }: { member: InsiderSignUp | null 
           <p className="t-small text-ink">We&apos;ll add you to your circle when it opens.</p>
         )}
       </li>
-
       <li className={card(seatSaved)}>
         <CardTop step="03 · Next masterclass" done={seatSaved ? 'Seat saved' : null} />
         <h2 className="t-h3 text-ink">{nextMasterclass.title}</h2>
@@ -111,7 +108,6 @@ export default function WelcomeSteps({ member }: { member: InsiderSignUp | null 
           onSaved={() => setSeatSaved(true)}
         />
       </li>
-
       <li className={card(alertSet)}>
         <CardTop step="04 · Early access" done={alertSet ? 'Alert set' : null} />
         <h2 className="t-h3 text-ink">Shop {NEXT_DROP.name} 48 hours early</h2>
@@ -125,7 +121,6 @@ export default function WelcomeSteps({ member }: { member: InsiderSignUp | null 
         {alertSet ? (
           <div role="status" className="flex flex-col gap-2">
             <p className="t-small text-ink">Alert set{member ? ` for ${member.email}` : ''}.</p>
-            <PreviewNote>No email is sent yet: the alert is saved in this browser.</PreviewNote>
           </div>
         ) : member ? (
           <button type="button" onClick={setAlert} className="btn btn-text">

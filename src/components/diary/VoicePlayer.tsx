@@ -120,7 +120,6 @@ export default function VoicePlayer({ text, title }: { text: string; title: stri
           </button>
         )}
         {supported === null && <span aria-hidden="true" className="size-[52px] shrink-0 rounded-full bg-mist" />}
-
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <div
             className="h-1 w-full overflow-hidden rounded-full bg-line"
@@ -142,7 +141,6 @@ export default function VoicePlayer({ text, title }: { text: string; title: stri
             <p className="t-small text-muted">Recording to come</p>
           </div>
         </div>
-
         {supported && status !== 'idle' && (
           <button
             type="button"
@@ -154,7 +152,6 @@ export default function VoicePlayer({ text, title }: { text: string; title: stri
           </button>
         )}
       </div>
-
       {/* Pinned mini player, once the card has scrolled away */}
       {supported && (
         <div

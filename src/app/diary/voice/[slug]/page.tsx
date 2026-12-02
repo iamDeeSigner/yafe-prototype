@@ -5,7 +5,6 @@ import EpisodeCover from '@/components/diary/EpisodeCover';
 import EpisodeText from '@/components/diary/EpisodeText';
 import ShareButton from '@/components/diary/ShareButton';
 import VoicePlayer from '@/components/diary/VoicePlayer';
-import PreviewNote from '@/components/ui/PreviewNote';
 import Icon from '@/components/ui/Icon';
 import { episodeScript, episodes, getEpisode, listenMinutes, speakerName } from '@/data/diary';
 
@@ -53,10 +52,7 @@ export default async function EpisodePage({ params }: { params: Promise<{ slug: 
           <h1 className="t-h1 text-ink">{ep.title}</h1>
           <p className="t-body-lg text-muted">{ep.summary}</p>
           <VoicePlayer text={episodeScript(ep)} title={ep.title} />
-          <PreviewNote>
-            The recorded episode comes later. For now, Play reads the written conversation aloud in your device&apos;s
-            own voice.
-          </PreviewNote>
+          
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <button type="button" className="btn btn-soft" disabled aria-describedby={`${ep.slug}-app-note`}>
               Listen in your podcast app

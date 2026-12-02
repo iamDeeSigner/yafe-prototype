@@ -57,7 +57,6 @@ export default function EpisodeText({ notes, topics, conversation }: Props) {
           </button>
         ))}
       </div>
-
       <div
         role="tabpanel"
         id={`${id}-notes-panel`}
@@ -80,7 +79,6 @@ export default function EpisodeText({ notes, topics, conversation }: Props) {
           </div>
         )}
       </div>
-
       <div
         role="tabpanel"
         id={`${id}-conversation-panel`}

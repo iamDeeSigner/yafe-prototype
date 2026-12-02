@@ -3,7 +3,6 @@
 import { useId, useRef, useState, useSyncExternalStore } from 'react';
 import DropCountdown from '@/components/ui/DropCountdown';
 import SignUpField from '@/components/ui/SignUpField';
-import PreviewNote from '@/components/ui/PreviewNote';
 import { NEXT_DROP, contactCta, whatsappHref, isWhatsappLive } from '@/data/site';
 import { STORE_CHANGE_EVENT, STORE_KEYS, readList } from '@/lib/local-store';
 import { downloadDropIcs } from './drop-calendar';
@@ -69,7 +68,6 @@ export default function DropHeroActions() {
           </button>
         )}
       </div>
-
       <div className="flex w-full flex-col items-start gap-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-6">
         {listed ? (
           <div ref={listedRef} tabIndex={-1} role="status" className="flex w-full flex-col gap-1 outline-none lg:order-1 lg:basis-full">
@@ -90,7 +88,6 @@ export default function DropHeroActions() {
                 Change
               </button>
             </div>
-            <PreviewNote>Saved in this browser only, until our mailing list is connected.</PreviewNote>
           </div>
         ) : (
           <>
@@ -135,7 +132,6 @@ export default function DropHeroActions() {
                     <a href={whatsappHref(`Hi YAFE, please send me the ${NEXT_DROP.name} drop alert on WhatsApp.`)} className="btn btn-primary btn-block">
                       {isWhatsappLive() ? 'Message us on WhatsApp' : contactCta().short}
                     </a>
-                    {!isWhatsappLive() && <PreviewNote>WhatsApp alerts aren&apos;t connected yet. This opens our contact options for now.</PreviewNote>}
                   </div>
                 )}
               </div>

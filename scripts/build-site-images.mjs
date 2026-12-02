@@ -1,6 +1,7 @@
 // Builds the web copies of YAFE's images into public/.
 // Sources stay where they are (the generated Drop 01 set in docs/, the brand
-// folders in ~/Documents). Run: node scripts/build-site-images.mjs
+// folders in ~/Documents). Run: node scripts/build-site-images.mjs [steps]
+// where steps are any of: products photos mockups graphics (default: all).
 //
 // Product views: front, three-quarter, side and back are the whole generated
 // photos (no cut-outs). The close-up is cropped from the front original using
@@ -26,6 +27,14 @@ const PRODUCTS = {
   'yafe-006': 'g05-folake',
   'yafe-007': 'g14-ifeoma',
   'yafe-008': 'g11-yetunde',
+  // The other seven pieces of the generated Drop 01 set (added 2 Dec 2026).
+  'yafe-009': 'g01-kemi',
+  'yafe-010': 'g02-bisi',
+  'yafe-011': 'g07-funmi',
+  'yafe-012': 'g10-halima',
+  'yafe-013': 'g12-zainab',
+  'yafe-014': 'g13-ronke',
+  'yafe-015': 'g15-tolu',
 };
 // plan.json's close-up box for Folake lands on the hanger; aim at the waistband.
 const DETAIL_OVERRIDE = { 'g05-folake': { cx: 0.5, cy: 0.38, h: 0.26 } };
@@ -85,10 +94,11 @@ async function photos() {
   const dir = await out(path.join(pub, 'photos'));
   for (const name of PHOTOS) {
     const src = ['jpg', 'png'].map((e) => path.join(brand, 'Photography/Approved', `${name}.${e}`)).find(existsSync);
+    // 4K: long edge up to 3840 (the largest size next/image serves), never upscaled.
     await sharp(src)
       .rotate()
-      .resize({ width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true })
-      .jpeg({ ...jpeg, quality: 84 })
+      .resize({ width: 3840, height: 3840, fit: 'inside', withoutEnlargement: true })
+      .jpeg({ ...jpeg, quality: 90 })
       .toFile(path.join(dir, `${name}.jpg`));
     console.log('photo', name);
   }
@@ -124,7 +134,9 @@ async function graphics() {
   console.log('graphics done');
 }
 
-await products();
-await photos();
-await mockups();
-await graphics();
+const steps = process.argv.slice(2);
+const run = (name) => steps.length === 0 || steps.includes(name);
+if (run('products')) await products();
+if (run('photos')) await photos();
+if (run('mockups')) await mockups();
+if (run('graphics')) await graphics();

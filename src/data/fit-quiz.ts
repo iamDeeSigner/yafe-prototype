@@ -2,7 +2,7 @@
 //
 // Our working quiz. The plan puts a sizing partner behind the quiz (Easysize
 // was suggested), and that partner may later set the question list and the
-// sizing model. Until then this quiz is the stand-in (src/data/standins.ts,
+// sizing model. Until then this quiz is the stand-in (docs/site/STATUS-site-build.md, "Gaps",
 // id "fit-quiz", with a Preview note on the result): the 8 questions follow
 // the Figma row note (height · weight, optional · how you like workwear to
 // fit · usual size · body shape · where you need room · shoulders · age
@@ -261,8 +261,11 @@ export function sizeForCategory(
   profile: Pick<FitProfile, 'sizes' | 'baseSize' | 'bottomSize'>,
   category: Product['category'],
 ): string | null {
+  // Layers (the trench, the waistcoat) go on over or under the blazers, so
+  // they take her blazer size.
+  const key = (category === 'Layers' ? 'Blazers' : category) as FitCategory;
   const raw =
-    profile.sizes?.[category as FitCategory] ??
+    profile.sizes?.[key] ??
     (category === 'Trousers' ? (profile.bottomSize ?? profile.baseSize) : profile.baseSize);
   return raw && (SIZE_ORDER as readonly string[]).includes(raw) ? raw : null;
 }
@@ -279,6 +282,13 @@ export const isCutIn = (product: Product, size: string | null) => Boolean(size &
 // How each Drop 01 piece is cut, read from its fit note (products.ts).
 const CUT: Record<string, 0 | 1 | 2> = {
   'yafe-001': 2, // oversized on purpose
+  'yafe-009': 1, // structured, true to size
+  'yafe-010': 1, // classic, made to tuck
+  'yafe-011': 1, // straight shift
+  'yafe-012': 2, // roomy, to layer
+  'yafe-013': 0, // fitted
+  'yafe-014': 1, // fitted bodice, full skirt
+  'yafe-015': 2, // easy through the body
   'yafe-002': 0, // close-fitting
   'yafe-003': 1, // fitted at the bust, relaxed peplum
   'yafe-004': 2, // relaxed through the body

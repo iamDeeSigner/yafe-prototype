@@ -108,7 +108,6 @@ export default function Navbar() {
       >
         Skip to content
       </a>
-
       <header ref={headerRef} className="fnb_wrap" data-focused={focused || undefined}>
         <div className="fnb_rest" aria-hidden="true" />
         <div ref={bgRef} className="fnb_bg" aria-hidden="true" />
@@ -124,11 +123,9 @@ export default function Navbar() {
           >
             <Icon name="menu" />
           </button>
-
           <Link ref={logoRef} href="/" className="fnb_logo" aria-label="YAFE home">
             <YafeSignature decorative />
           </Link>
-
           <ul className="fnb_links">
             {mainNav.map((link, i) => (
               <li key={link.href}>
@@ -145,9 +142,8 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-
           <div ref={ctaRef} className="fnb_cta">
-            {focused && <span className="fnb_focus-label t-eyebrow">Test checkout</span>}
+            {focused && <span className="fnb_focus-label t-eyebrow">Checkout</span>}
             <button
               ref={searchBtnRef}
               type="button"
@@ -181,7 +177,6 @@ export default function Navbar() {
           </div>
         </nav>
       </header>
-
       {/* Search sheet (desktop header; the phone menu has its own field). */}
       <div
         id="site-search"
@@ -213,7 +208,6 @@ export default function Navbar() {
           </button>
         </form>
       </div>
-
       {/* Phone menu */}
       <div
         id="site-menu"
@@ -295,7 +289,6 @@ export default function Navbar() {
           </a>
         </nav>
       </div>
-
       <CartDrawer isOpen={isBagOpen} onClose={closeBag} />
     </>
   );

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import PreviewNote from '@/components/ui/PreviewNote';
 import { STORE_KEYS, readValue } from '@/lib/local-store';
 import { insiderCode } from '@/data/account';
 import { referral } from '@/data/insiders';
@@ -44,14 +43,6 @@ export default function InviteButton() {
       <p role="status" className="t-small text-ink empty:hidden">
         {status ?? ''}
       </p>
-      {status && (
-        // On white: the note's muted text fails contrast on the mist and blush bands.
-        <div className="rounded-md bg-white px-3 py-2">
-          <PreviewNote>
-            Invites aren&apos;t tracked yet, so the ₦5,000 credit and free month can&apos;t be added until they are.
-          </PreviewNote>
-        </div>
-      )}
     </div>
   );
 }

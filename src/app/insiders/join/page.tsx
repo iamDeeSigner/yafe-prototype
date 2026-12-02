@@ -57,7 +57,6 @@ export default async function InsidersJoinPage({
           </li>
         ))}
       </ol>
-
       <section className="flex flex-col items-start gap-8 lg:flex-row lg:gap-24">
         <div className="flex w-full min-w-0 flex-1 flex-col gap-4 rounded-lg bg-blush-soft p-6 lg:sticky lg:top-28 lg:p-10">
           <p className="t-eyebrow text-cobalt">Join Insiders</p>

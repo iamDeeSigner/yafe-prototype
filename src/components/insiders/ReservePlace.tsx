@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import PreviewNote from '@/components/ui/PreviewNote';
 import { STORE_KEYS, pushItem, readList } from '@/lib/local-store';
 import type { EventRsvp, InsidersEvent } from '@/data/insiders';
 
@@ -159,7 +158,6 @@ export default function ReservePlace({
             Bring a friend <span className="btn-arrow" aria-hidden="true">→</span>
           </Link>
         </div>
-        <PreviewNote>Places aren&apos;t confirmed by email yet, and no reminder is sent. This is saved in this browser only.</PreviewNote>
       </div>
     );
   }
@@ -233,7 +231,6 @@ export default function ReservePlace({
           Cancel
         </button>
       </div>
-      <PreviewNote>Places aren&apos;t confirmed by email yet. Your details stay in this browser.</PreviewNote>
     </form>
   );
 }
