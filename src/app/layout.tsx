@@ -29,6 +29,16 @@ export default async function RootLayout({
 
   return (
     <html lang="en-NG" className="h-full antialiased">
+      <head>
+        {/* Quality: lets people leave comments on the site. It stays off on
+            any host not switched on in the project's Quality settings. */}
+        <script
+          async
+          src="https://embed.usequality.app/loader.js"
+          data-site-id="qs_live_54e833ba84f53c09600b9deb"
+          data-api-origin="https://server.usequality.app"
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-paper text-ink font-sans">
         <AppProvider>
           <Navbar />
