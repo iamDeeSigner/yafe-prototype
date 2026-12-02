@@ -1,80 +1,255 @@
 @import "tailwindcss";
 
+/* ─── Brand type: Halichops (Serif, Italic, Sans; one weight each) ───────────
+   The font files live in public/fonts and are git-ignored: the licence lets us
+   use them as web fonts but never share the files, and the repo is public.
+   If they are missing, the fallbacks below take over. */
+@font-face {
+  font-family: 'Halichops Serif';
+  src: url('/fonts/Halichops-Serif.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Halichops Serif';
+  src: url('/fonts/Halichops-Italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Halichops Sans';
+  src: url('/fonts/Halichops-Sans.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ─── Brand colour (BRAND-CORE §2) ───────────────────────────────────────── */
 :root {
-  --background: #FDF6F0;
-  --foreground: #1a1a2e;
-  --yafe-cream: #FDF6F0;
-  --yafe-navy: #1a1a2e;
-  --yafe-terracotta: #C4703F;
-  --yafe-coral: #E07B5B;
-  --yafe-gold: #C4A265;
-  --yafe-light-gold: #D4B88A;
-  --yafe-white: #FFFFFF;
-  --yafe-gray-100: #F5EBE1;
-  --yafe-gray-200: #E8E0D8;
-  --yafe-gray-300: #C4BDB5;
-  --yafe-gray-400: #8A8580;
-  --yafe-gray-500: #6B6560;
+  --paper: #FBF8F4;
+  --ink: #0E1238;
+  --muted: #565B7C;
+  --cobalt: #0716A4;
+  --cobalt-deep: #020C4E;
+  --coral: #E7444C;
+  --coral-deep: #C42F38;
+  --mist: #C3C9FF;
+  --blush: #FFC2B8;
+  --blush-soft: #FFE1DA;
+  --line: #E6E2EE;
+  /* The wall behind every generated product photo, for frames and placeholders. */
+  --wall: #E4E1DC;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 @theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-deep: var(--cobalt-deep);
+  --color-coral: var(--coral);
+  --color-coral-deep: var(--coral-deep);
+  --color-mist: var(--mist);
+  --color-blush: var(--blush);
+  --color-blush-soft: var(--blush-soft);
+  --color-line: var(--line);
+  --color-wall: var(--wall);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-yafe-cream: var(--yafe-cream);
-  --color-yafe-navy: var(--yafe-navy);
-  --color-yafe-terracotta: var(--yafe-terracotta);
-  --color-yafe-coral: var(--yafe-coral);
-  --color-yafe-gold: var(--yafe-gold);
-  --color-yafe-light-gold: var(--yafe-light-gold);
-  --color-yafe-white: var(--yafe-white);
-  --color-yafe-gray-100: var(--yafe-gray-100);
-  --color-yafe-gray-200: var(--yafe-gray-200);
-  --color-yafe-gray-300: var(--yafe-gray-300);
-  --color-yafe-gray-400: var(--yafe-gray-400);
-  --color-yafe-gray-500: var(--yafe-gray-500);
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
+
+  /* Old names, remapped to the new palette so pages not yet redesigned
+     still follow the brand. New code uses the names above. */
+  --color-yafe-cream: var(--paper);
+  --color-yafe-navy: var(--ink);
+  --color-yafe-terracotta: var(--cobalt);
+  --color-yafe-coral: var(--coral-deep);
+  --color-yafe-gold: var(--mist);
+  --color-yafe-light-gold: var(--blush);
+  --color-yafe-white: #FFFFFF;
+  --color-yafe-gray-100: #F3EEE8;
+  --color-yafe-gray-200: var(--line);
+  --color-yafe-gray-300: #C9C6D3;
+  --color-yafe-gray-400: var(--muted);
+  --color-yafe-gray-500: var(--muted);
+
+  --font-serif: 'Halichops Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Halichops Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+@layer base {
+/* Press feedback on every button (Emil: 0.97, 160 ms, strong ease-out). */
+button {
+  transition: transform 160ms var(--ease-out);
+}
+button:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 html {
   scroll-behavior: smooth;
+  /* One weight per face: never fake a bold. Hierarchy comes from size,
+     italics, spaced capitals and space. */
+  font-synthesis: none;
 }
 
-/* Hide scrollbar utility */
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.hide-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Active press state for all interactive elements */
-button,
-a[class*="bg-yafe"],
-a[class*="border-yafe"] {
-  transition: transform 0.14s cubic-bezier(0.23, 1, 0.32, 1);
+::selection {
+  background: var(--mist);
+  color: var(--ink);
 }
-button:active,
-a[class*="bg-yafe"]:active,
-a[class*="border-yafe"]:active {
+
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+}
+
+@layer components {
+/* ─── Shared pieces ─────────────────────────────────────────────────────── */
+
+/* Eyebrow: Sans capitals, 14% tracking. */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Buttons: soft, fully rounded, sentence case. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+.btn:active {
   transform: scale(0.97);
 }
-
-/* Gate hover animations behind pointer: fine (no false positives on touch) */
+.btn-primary {
+  background: var(--cobalt);
+  color: var(--paper);
+}
+.btn-soft {
+  background: transparent;
+  color: var(--cobalt);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cobalt) 35%, transparent);
+}
+.btn-light {
+  background: var(--paper);
+  color: var(--ink);
+}
 @media (hover: hover) and (pointer: fine) {
-  .hover-lift:hover {
-    transform: translateY(-2px);
-  }
+  .btn-primary:hover { background: var(--cobalt-deep); }
+  .btn-soft:hover { background: color-mix(in srgb, var(--mist) 45%, transparent); }
+  .btn-light:hover { background: var(--blush-soft); }
 }
 
-/* Reduced motion: keep opacity/color, remove movement */
+/* Link with an underline that sits low and thin. */
+.link-quiet {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .link-quiet:hover { text-decoration-color: currentColor; }
+}
+
+/* Glows: soft, grainy colour at the edges (never behind body text).
+   Grain lives on glows only, never on photos, text or UI. */
+.glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(60px);
+  pointer-events: none;
+}
+.glow-mist { background: var(--mist); }
+.glow-blush { background: var(--blush); }
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .07 0 0 0 0 .22 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The tacking stitch: coral running stitch, round ends (dash 6, gap 4). */
+.stitch-line {
+  height: 3px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='3'%3E%3Cline x1='1.5' y1='1.5' x2='5.5' y2='1.5' stroke='%23E7444C' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 10px 3px;
+}
+}
+
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Hover-only effects stay off touch screens. */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift:hover { transform: translateY(-2px); }
+}
+
+/* Stagger fade-in for grid children (one-off entrances only). */
+@keyframes stagger-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.stagger-children > * {
+  animation: stagger-in 0.4s var(--ease-out) both;
+}
+.stagger-children > *:nth-child(2) { animation-delay: 40ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 75ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 105ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 130ms; }
+.stagger-children > *:nth-child(n+6) { animation-delay: 150ms; }
+
+/* Reduced motion: keep opacity and colour, drop movement. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -84,61 +259,4 @@ a[class*="border-yafe"]:active {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* Stagger fade-in for grid children */
-@keyframes stagger-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.stagger-children > * {
-  opacity: 0;
-  animation: stagger-in 0.3s cubic-bezier(0.23, 1, 0.32, 1) forwards;
-}
-.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
-.stagger-children > *:nth-child(2) { animation-delay: 50ms; }
-.stagger-children > *:nth-child(3) { animation-delay: 100ms; }
-.stagger-children > *:nth-child(4) { animation-delay: 150ms; }
-.stagger-children > *:nth-child(5) { animation-delay: 200ms; }
-.stagger-children > *:nth-child(6) { animation-delay: 250ms; }
-.stagger-children > *:nth-child(7) { animation-delay: 300ms; }
-.stagger-children > *:nth-child(8) { animation-delay: 350ms; }
-
-/* Tabular numbers for data displays */
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Text wrap balance for headings */
-h1, h2, h3 {
-  text-wrap: balance;
-}
-
-/* Typography: antialiased on retina */
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Minimum touch target size */
-button {
-  min-height: 32px;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--yafe-cream);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--yafe-gray-300);
-  border-radius: 3px;
 }

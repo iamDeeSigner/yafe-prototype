@@ -1,54 +1,55 @@
-// ─── Product Images (African/Nigerian fashion photography) ──────────────────
-// Each product has a primary image and optional alternates for PDP gallery
+// ─── Product images: the generated Drop 01 set ──────────────────────────────
+// Every piece on the same wall, on the same hanger, in the same light. Five
+// views each, kept whole (no cut-outs). Built by scripts/build-site-images.mjs.
 
-export const productImages: Record<string, { primary: string; gallery: string[] }> = {
-  'yafe-001': {
-    primary: '/products/boyfriend_blazer.jpeg',
-    gallery: ['/products/boyfriend_blazer.jpeg'],
-  },
-  'yafe-002': {
-    primary: '/products/pencil_dress.jpeg',
-    gallery: ['/products/pencil_dress.jpeg'],
-  },
-  'yafe-003': {
-    primary: '/products/peplum_blouse.jpeg',
-    gallery: ['/products/peplum_blouse.jpeg'],
-  },
-  'yafe-004': {
-    primary: '/products/silk_shell_blouse.jpeg',
-    gallery: ['/products/silk_shell_blouse.jpeg'],
-  },
-  'yafe-005': {
-    primary: '/products/structured_blazer.jpeg',
-    gallery: ['/products/structured_blazer.jpeg'],
-  },
-  'yafe-006': {
-    primary: '/products/tailored_pants.jpeg',
-    gallery: ['/products/tailored_pants.jpeg'],
-  },
-  'yafe-007': {
-    primary: '/products/wide_leg_pants.jpeg',
-    gallery: ['/products/wide_leg_pants.jpeg'],
-  },
-  'yafe-008': {
-    primary: '/products/wrap_dress.jpeg',
-    gallery: ['/products/wrap_dress.jpeg'],
-  },
-};
+export type ProductView = 'front' | 'three-quarter' | 'side' | 'back' | 'detail';
 
-// Helper to get image for a product
+export const productViews: { key: ProductView; label: string }[] = [
+  { key: 'front', label: 'Front' },
+  { key: 'three-quarter', label: 'Three-quarter' },
+  { key: 'side', label: 'Side' },
+  { key: 'back', label: 'Back' },
+  { key: 'detail', label: 'Close-up' },
+];
+
+export function getProductView(productId: string, view: ProductView): string {
+  return `/products/drop01/${productId}/${view}.jpg`;
+}
+
 export function getProductImage(productId: string): string {
-  return productImages[productId]?.primary || productImages['yafe-001'].primary;
+  return getProductView(productId, 'front');
 }
 
 export function getProductGallery(productId: string): string[] {
-  return productImages[productId]?.gallery || productImages['yafe-001'].gallery;
+  return productViews.map((v) => getProductView(productId, v.key));
 }
 
-// ─── Hero & Section Images ─────────────────────────────────────────────────
+// ─── Approved photography (Tolani's picks, 1 Dec 2026) ──────────────────────
+// Only these go on the site. Credits are in docs/brand and the Approved folder.
 
-export const heroImage = 'https://images.unsplash.com/photo-1700560970703-82fd3150d5ac?auto=format&fit=crop&w=1400&q=80';
+export const approvedPhotos = {
+  blueJacket: { src: '/photos/pexels_1.jpg', alt: 'A woman in a cobalt jacket, hand at her temple', credit: 'Bigshow Lamar Campton, Pexels' },
+  redGround: { src: '/photos/unsplash_3.jpg', alt: 'A woman in a black blazer against a red wall', credit: 'Lola Azizada, Unsplash' },
+  stripedSuit: { src: '/photos/pexels_2.jpg', alt: 'A woman in a navy pinstripe suit, hands on hips', credit: 'Oscar Steiner, Pexels' },
+  whiteSuit: { src: '/photos/pexels_15.jpg', alt: 'A woman with long braids in a white suit by the water', credit: 'cottonbro studio, Pexels' },
+  redSuit: { src: '/photos/burst_1.jpg', alt: 'A woman in a red trouser suit seated on a red set', credit: 'Shopify Burst' },
+  pleatedSkirt: { src: '/photos/lummi_8.jpg', alt: 'A woman in a red jacket and pleated skirt against blue and orange walls', credit: 'Pablo Stanley, Lummi (AI-generated)' },
+  printSkirt: { src: '/photos/lummi_9.jpg', alt: 'A woman with braids in a navy top and a printed skirt', credit: 'Semihan Dosunmu, Lummi (AI-generated)' },
+} as const;
 
+// ─── Hero & section images ─────────────────────────────────────────────────
+
+export const heroImage = approvedPhotos.blueJacket.src;
+
+export const aboutHeroImage = approvedPhotos.redGround.src;
+
+export const collectionHeroImages: Record<string, string> = {
+  'power-moves': approvedPhotos.redSuit.src,
+  'weekend-edit': approvedPhotos.whiteSuit.src,
+};
+
+// Legacy (pages not redesigned yet). Not approved photography: replace when
+// those pages are redesigned.
 export const artisanHeroImage = 'https://images.unsplash.com/photo-1686628101920-990fec5e6fbc?auto=format&fit=crop&w=500&q=80';
 
 export const artisanImages = [
@@ -59,14 +60,7 @@ export const artisanImages = [
   'https://images.unsplash.com/photo-1687052093309-7a14efa58ecb?auto=format&fit=crop&w=400&q=80',
 ];
 
-export const aboutHeroImage = '/standout.jpeg';
-
 export const insidersVoteImages = {
   vneck: '/products/vneck.jpeg',
   mandarin: '/products/mandarin.jpeg',
-};
-
-export const collectionHeroImages: Record<string, string> = {
-  'power-moves': 'https://images.unsplash.com/photo-1700560970703-82fd3150d5ac?auto=format&fit=crop&w=1400&q=80',
-  'weekend-edit': 'https://images.unsplash.com/photo-1718693942271-4cd86f5aa1f4?auto=format&fit=crop&w=1400&q=80',
 };

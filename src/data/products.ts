@@ -24,9 +24,9 @@ export const products: Product[] = [
     colors: ['Ankara Print', 'Camel', 'Slate Grey'],
     artisanName: 'Mama Nkechi Tailoring',
     artisanYears: 14,
-    image: '/products/boyfriend_blazer.jpeg',
+    image: '/products/drop01/yafe-001/front.jpg',
     sizeInsight:
-      'Intentionally oversized. Most customers take their regular size for the perfect relaxed drape.',
+      'Cut oversized on purpose. Take your usual size for a relaxed drape.',
   },
   {
     id: 'yafe-002',
@@ -39,9 +39,9 @@ export const products: Product[] = [
     colors: ['Wine Red', 'Black', 'Deep Teal'],
     artisanName: 'House of Funke',
     artisanYears: 18,
-    image: '/products/pencil_dress.jpeg',
+    image: '/products/drop01/yafe-002/front.jpg',
     sizeInsight:
-      'Body-skimming fit. The stretch fabric is forgiving, but if you prefer ease through the hips, consider sizing up.',
+      'Close-fitting, with stretch. Prefer room through the hips? Go up a size.',
   },
   {
     id: 'yafe-003',
@@ -54,9 +54,9 @@ export const products: Product[] = [
     colors: ['Black & White Print', 'Emerald', 'Blush'],
     artisanName: 'Zainab Couture Studio',
     artisanYears: 7,
-    image: '/products/peplum_blouse.jpeg',
+    image: '/products/drop01/yafe-003/front.jpg',
     sizeInsight:
-      'Fitted at the bust with a relaxed peplum. Choose your regular size for a defined silhouette.',
+      'Fitted at the bust, relaxed through the peplum. Take your usual size.',
   },
   {
     id: 'yafe-004',
@@ -69,9 +69,9 @@ export const products: Product[] = [
     colors: ['Navy', 'Ivory', 'Soft Lilac'],
     artisanName: 'Zainab Couture Studio',
     artisanYears: 7,
-    image: '/products/silk_shell_blouse.jpeg',
+    image: '/products/drop01/yafe-004/front.jpg',
     sizeInsight:
-      'Relaxed fit through the body. If you prefer a more tucked-in look, consider sizing down.',
+      'Relaxed through the body. For a neater tuck, go down a size.',
   },
   {
     id: 'yafe-005',
@@ -84,9 +84,9 @@ export const products: Product[] = [
     colors: ['Royal Purple', 'Navy', 'Charcoal'],
     artisanName: 'Mama Nkechi Tailoring',
     artisanYears: 14,
-    image: '/products/structured_blazer.jpeg',
+    image: '/products/drop01/yafe-005/front.jpg',
     sizeInsight:
-      'Runs slightly fitted through the shoulders. If between sizes, size up for layering comfort.',
+      'Runs slightly fitted through the shoulders. Between sizes? Go up.',
   },
   {
     id: 'yafe-006',
@@ -99,7 +99,7 @@ export const products: Product[] = [
     colors: ['Stone', 'Black', 'Navy'],
     artisanName: 'Stitches by Amara',
     artisanYears: 9,
-    image: '/products/tailored_pants.jpeg',
+    image: '/products/drop01/yafe-006/front.jpg',
     sizeInsight:
       'True to size at the waist. Slim through the thigh with a straight leg. Ankle-length cut sits just above the shoe.',
   },
@@ -114,7 +114,7 @@ export const products: Product[] = [
     colors: ['Green Print', 'Black', 'Cream'],
     artisanName: 'Stitches by Amara',
     artisanYears: 9,
-    image: '/products/wide_leg_pants.jpeg',
+    image: '/products/drop01/yafe-007/front.jpg',
     sizeInsight:
       'Generous through the hip. True to size at the waist. Inseam is 32 inches, ideal for pairing with heels.',
   },
@@ -124,14 +124,14 @@ export const products: Product[] = [
     price: 39500,
     category: 'Dresses',
     description:
-      'A classic wrap dress with a V-neckline and tie waist. The draped fabric flatters every figure. Three-quarter sleeves add coverage for air-conditioned offices.',
+      'A classic wrap dress with a V-neckline and tie waist. The draped fabric moves with you. Three-quarter sleeves add coverage for air-conditioned offices.',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: ['Midnight Blue', 'Wine', 'Forest Green'],
     artisanName: 'House of Funke',
     artisanYears: 18,
-    image: '/products/wrap_dress.jpeg',
+    image: '/products/drop01/yafe-008/front.jpg',
     sizeInsight:
-      'The wrap style is naturally adjustable. Choose your standard size for the best shoulder and sleeve fit.',
+      'The wrap adjusts at the waist. Take your usual size for the best fit at the shoulders and sleeves.',
   },
 ];
 

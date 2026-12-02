@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Licensed brand fonts (Halichops): never commit, the repo is public
+/public/fonts/

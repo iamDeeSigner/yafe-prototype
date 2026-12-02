@@ -1,0 +1,203 @@
+/* Site header. Floating behaviour adapted from Annnimate "floating-navbar".
+   Open: ink on paper, full width. Docked: an ink pill with paper text. */
+
+.fnb_wrap {
+  --fnb-bar-h: 88px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: var(--fnb-bar-h);
+  pointer-events: none;
+}
+
+.fnb_bg {
+  --fnb-ct: 0px;
+  --fnb-cx: 0px;
+  --fnb-cb: 32px;
+  --fnb-cr: 0px;
+  --fnb-fill: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--fnb-bar-h) + 32px);
+  background-color: color-mix(in srgb, var(--ink) 94%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  opacity: var(--fnb-fill);
+  clip-path: inset(var(--fnb-ct) var(--fnb-cx) var(--fnb-cb) var(--fnb-cx) round var(--fnb-cr));
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+.fnb_nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 100%;
+  padding: 0 clamp(20px, 3.2vw, 48px);
+  color: var(--ink);
+  transition: color 260ms ease;
+}
+.fnb_wrap.is-docked .fnb_nav {
+  color: var(--paper);
+}
+
+.fnb_logo {
+  grid-column: 1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  pointer-events: auto;
+  border-radius: 6px;
+}
+.fnb_logo svg {
+  display: block;
+  height: 38px;
+  width: auto;
+}
+
+.fnb_links {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fnb_link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1;
+  color: inherit;
+  opacity: 0.82;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 180ms ease;
+}
+.fnb_link[aria-current='page'] {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fnb_link:hover { opacity: 1; }
+}
+
+.fnb_cta {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.fnb_pillbtn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+}
+.fnb_pillbtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0.1;
+  transition: opacity 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fnb_pillbtn:hover::before { opacity: 0.18; }
+}
+.fnb_count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--cobalt);
+  color: var(--paper);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.fnb_wrap.is-docked .fnb_count {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.fnb_menu { display: none; }
+
+/* Docked layout, applied for one synchronous measurement only. */
+.fnb_wrap.is-measuring .fnb_nav {
+  display: flex;
+  justify-content: center;
+}
+.fnb_wrap.is-measuring .fnb_logo { margin-right: 22px; }
+.fnb_wrap.is-measuring .fnb_links { gap: 22px; margin-right: 14px; }
+
+@media (max-width: 860px) {
+  .fnb_wrap { --fnb-bar-h: 72px; }
+  .fnb_links { display: none; }
+  .fnb_menu { display: inline-flex; }
+  .fnb_logo svg { height: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fnb_nav { transition: none; }
+}
+
+/* ─── Phone menu ─────────────────────────────────────────────────────── */
+.site-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(-12px);
+  visibility: hidden;
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out),
+    visibility 0s linear 240ms;
+}
+.site-menu[data-open='true'] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out),
+    visibility 0s;
+}

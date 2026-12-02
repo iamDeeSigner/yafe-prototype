@@ -1,0 +1,87 @@
+/* Adapted from Annnimate "rotating-words". YAFE: Halichops Italic in cobalt,
+   left-aligned, paper ground. */
+
+.mw_wheel {
+  position: relative;
+  width: 100%;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--cobalt);
+}
+
+.mw_list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mw_item {
+  white-space: nowrap;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Built: every word sits on the drum. The soft mask fades the top and
+   bottom of the drum into the paper. */
+.mw_is-built .mw_list {
+  position: relative;
+  /* Words further round the drum shrink toward the left edge, so the
+     column stays left-aligned. */
+  perspective-origin: 0% 50% !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 26%, #000 74%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 26%, #000 74%, transparent);
+}
+
+.mw_is-built .mw_item {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform-origin: 0 50%;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Without JS: only the last word (the brand line) shows. */
+.mw_wheel:not(.mw_is-built) .mw_item:not(:last-child) {
+  display: none;
+}
+
+.mw_nav {
+  display: flex;
+  gap: 0;
+  /* Pull the dots up into the drum's empty lower fade. */
+  margin-top: -0.45em;
+  margin-left: -6px;
+}
+
+.mw_dot {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0.35;
+}
+
+.mw_dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(5px * var(--mw-dot, 1));
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 999px;
+  background: var(--cobalt);
+  transform: translateX(-50%);
+}
+
+.mw_dot:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 0;
+  border-radius: 999px;
+}

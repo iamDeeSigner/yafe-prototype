@@ -1,28 +1,22 @@
-import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AppProvider } from "@/context/AppContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { AgentationDevOnly } from "@/components/AgentationDevOnly";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-});
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  style: ["normal", "italic"],
-});
+import { CSSStudioDevOnly } from "@/components/CSSStudioDevOnly";
 
 export const metadata: Metadata = {
-  title: "YAFE. | Accessible African Fashion",
+  title: {
+    default: "YAFE · Elevated essentials for the woman going places",
+    template: "%s · YAFE",
+  },
   description:
-    "Dress like you belong in every room. Quality workwear. Thoughtfully priced.",
+    "Workwear cut for the week you're about to have. A fit note on every piece, fair prices every day. Dress for who you're becoming.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#FBF8F4",
 };
 
 export default function RootLayout({
@@ -31,16 +25,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${playfair.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-yafe-cream text-yafe-navy font-sans">
+    <html lang="en-NG" className="h-full antialiased">
+      <body className="min-h-full flex flex-col bg-paper text-ink font-sans">
         <AppProvider>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main id="main" tabIndex={-1} className="flex-1 pt-[72px] min-[861px]:pt-[88px] outline-none">
+            {children}
+          </main>
           <Footer />
           <AgentationDevOnly />
+          <CSSStudioDevOnly />
         </AppProvider>
       </body>
     </html>

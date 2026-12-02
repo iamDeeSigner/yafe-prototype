@@ -1,26 +1,64 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
+import { YafeSignature } from '@/components/brand/YafeSignature';
+import { useFloatingHeader } from '@/components/motion/useFloatingHeader';
 import CartDrawer from './CartDrawer';
 import FitQuiz from './FitQuiz';
+import './site-header.css';
 
-const navLinks = [
+const links = [
   { label: 'Shop', href: '/shop' },
-  { label: 'Collections', href: '/collection/power-moves' },
   { label: 'Insiders', href: '/insiders' },
-  { label: 'Our Artisans', href: '/artisans' },
-  { label: 'About', href: '/about' },
-  { label: 'My Account', href: '/account' },
+  { label: 'Our story', href: '/about' },
+];
+
+const menuExtras = [
+  { label: 'Size guide', href: '/size-guide' },
+  { label: 'Delivery', href: '/shipping' },
+  { label: 'Returns', href: '/returns' },
+  { label: 'Saved pieces', href: '/wishlist' },
+  { label: 'Your account', href: '/account' },
 ];
 
 export default function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
   const { cartCount, isQuizOpen, openQuiz, closeQuiz, updateFitProfile } = useApp();
+
+  const headerRef = useRef<HTMLElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const logoRef = useRef<HTMLAnchorElement>(null);
+  const linkRefs = useRef<(HTMLElement | null)[]>([]);
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const menuCloseRef = useRef<HTMLButtonElement>(null);
+
+  useFloatingHeader({ header: headerRef, bg: bgRef, nav: navRef, logo: logoRef, links: linkRefs, cta: ctaRef });
+
+  // Phone menu: focus in, Escape out, focus back to the button, no page scroll.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    menuCloseRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    const btn = menuBtnRef.current;
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+      btn?.focus();
+    };
+  }, [menuOpen]);
 
   const handleQuizComplete = (profile: { baseSize: string; bottomSize: string; fitPreference: string; problemAreas: string[]; styleContext: string }) => {
     updateFitProfile({
@@ -33,101 +71,145 @@ export default function Navbar() {
     router.push('/shop');
   };
 
+  const isCurrent = (href: string) => (pathname === href || pathname.startsWith(href + '/') ? 'page' : undefined);
+
   return (
     <>
-      <nav className="sticky top-0 z-50 bg-yafe-cream/95 backdrop-blur-md border-b border-yafe-navy/5 transition-[background-color,border-color] duration-200 ease-out">
-        <div className="flex items-center justify-between px-5 py-4">
-          {/* Left — Hamburger */}
-          <button
-            className="p-2 -ml-2 hover:opacity-70 transition-opacity cursor-pointer"
-            aria-label="Toggle menu"
-            onClick={() => setMobileOpen((prev) => !prev)}
-          >
-            {mobileOpen ? (
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-              </svg>
-            )}
-          </button>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-paper"
+      >
+        Skip to content
+      </a>
 
-          {/* Center — Logo */}
-          <Link
-            href="/"
-            className="font-serif text-2xl font-bold tracking-widest text-yafe-navy"
-          >
-            YAFE.
+      <header ref={headerRef} className="fnb_wrap">
+        <div ref={bgRef} className="fnb_bg" aria-hidden="true" />
+        <nav ref={navRef} className="fnb_nav" aria-label="Main">
+          <Link ref={logoRef} href="/" className="fnb_logo" aria-label="YAFE home">
+            <YafeSignature decorative />
           </Link>
 
-          {/* Right — Search + Cart */}
-          <div className="flex gap-4 items-center">
+          <ul className="fnb_links">
+            {links.map((link, i) => (
+              <li key={link.href}>
+                <Link
+                  ref={(el) => {
+                    linkRefs.current[i] = el;
+                  }}
+                  href={link.href}
+                  className="fnb_link"
+                  aria-current={isCurrent(link.href)}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <button
+                ref={(el) => {
+                  linkRefs.current[links.length] = el;
+                }}
+                type="button"
+                className="fnb_link"
+                onClick={openQuiz}
+              >
+                Fit quiz
+              </button>
+            </li>
+          </ul>
+
+          <div ref={ctaRef} className="fnb_cta">
             <button
-              onClick={openQuiz}
-              className="p-1 hover:opacity-70 transition-opacity cursor-pointer"
-              aria-label="Find My Fit"
+              ref={menuBtnRef}
+              type="button"
+              className="fnb_pillbtn fnb_menu"
+              aria-expanded={menuOpen}
+              aria-controls="site-menu"
+              onClick={() => setMenuOpen(true)}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-              </svg>
+              Menu
             </button>
             <button
+              type="button"
+              className="fnb_pillbtn"
               onClick={() => setCartOpen(true)}
-              className="p-1 -mr-1 relative hover:opacity-70 transition-opacity cursor-pointer"
-              aria-label="Cart"
+              aria-label={cartCount > 0 ? `Bag, ${cartCount} ${cartCount === 1 ? 'piece' : 'pieces'}` : 'Bag, empty'}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
-              </svg>
+              Bag
               {cartCount > 0 && (
-                <span className="absolute top-1 right-0.5 w-2 h-2 bg-yafe-terracotta rounded-full border border-yafe-cream" />
+                <span className="fnb_count" aria-hidden="true">
+                  {cartCount}
+                </span>
               )}
             </button>
           </div>
+        </nav>
+      </header>
+
+      {/* Phone menu */}
+      <div
+        id="site-menu"
+        className="site-menu"
+        data-open={menuOpen}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        inert={!menuOpen}
+      >
+        <div className="flex h-[72px] items-center justify-between px-5">
+          <Link href="/" onClick={() => setMenuOpen(false)} aria-label="YAFE home" className="text-ink">
+            <YafeSignature decorative className="h-[34px] w-auto" />
+          </Link>
+          <button
+            ref={menuCloseRef}
+            type="button"
+            onClick={() => setMenuOpen(false)}
+            className="inline-flex h-10 items-center rounded-full px-4 text-[15px] text-ink ring-1 ring-ink/15"
+          >
+            Close
+          </button>
         </div>
-
-        {/* Mobile slide-down panel */}
-        {mobileOpen && (
-          <div className="border-t border-yafe-navy/5 px-5 pb-8 pt-6 bg-yafe-cream/95 backdrop-blur-md">
-            <ul className="flex flex-col gap-5">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm font-medium tracking-widest uppercase text-yafe-navy hover:text-yafe-terracotta transition-colors"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              <li className="pt-2">
-                <button
-                  onClick={() => {
-                    setMobileOpen(false);
-                    openQuiz();
-                  }}
-                  className="bg-yafe-terracotta text-white px-8 py-3 text-sm font-medium tracking-widest uppercase hover:bg-[#A95A2F] transition-colors cursor-pointer"
+        <nav aria-label="Menu" className="flex flex-1 flex-col justify-between overflow-y-auto px-5 pb-10 pt-6">
+          <ul className="flex flex-col gap-2">
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={isCurrent(link.href)}
+                  className="block py-1 font-serif text-[44px] leading-[1.1] text-ink"
                 >
-                  Find My Fit
-                </button>
+                  {link.label}
+                </Link>
               </li>
-            </ul>
-          </div>
-        )}
-      </nav>
+            ))}
+            <li>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openQuiz();
+                }}
+                className="block py-1 text-left font-serif text-[44px] italic leading-[1.1] text-cobalt"
+              >
+                Find my size
+              </button>
+            </li>
+          </ul>
+          <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-6">
+            {menuExtras.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} onClick={() => setMenuOpen(false)} className="text-[15px] text-muted">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
 
-      {/* Cart Drawer */}
       <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />
-
-      {/* Fit Quiz Modal */}
-      <FitQuiz
-        isOpen={isQuizOpen}
-        onClose={closeQuiz}
-        onComplete={handleQuizComplete}
-      />
+      <FitQuiz isOpen={isQuizOpen} onClose={closeQuiz} onComplete={handleQuizComplete} />
     </>
   );
 }
