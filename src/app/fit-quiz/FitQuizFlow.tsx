@@ -292,11 +292,11 @@ function Start({
         <h1 ref={headingRef} tabIndex={-1} className="t-h1 text-ink outline-none">
           Find your fit in {TOTAL} questions
         </h1>
-        <p className="measure text-[16px] leading-[1.65] text-muted lg:text-[19px] lg:leading-[1.6]">
+        <p className="measure t-body-lg text-muted">
           No tape measure. Answer {TOTAL} quick questions and get your size for every YAFE piece, with a fit note like ‘runs fitted
           in the shoulders’.
         </p>
-        <ul className="flex flex-col gap-2 text-[14px] leading-[1.5] text-ink lg:gap-2.5 lg:text-[16px] lg:leading-[1.65]">
+        <ul className="flex flex-col gap-2 t-small text-ink lg:gap-2.5 lg:text-[18px] lg:leading-[1.6]">
           <li>
             <span aria-hidden="true">— </span>
             {TOTAL} questions, no tape measure

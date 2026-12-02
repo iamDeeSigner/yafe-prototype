@@ -68,7 +68,7 @@ export default function StateScreen({
       >
         {title}
       </Heading>
-      {body && <div className={`t-body w-full text-muted ${page ? 'lg:text-[19px] lg:leading-[1.6]' : ''}`}>{body}</div>}
+      {body && <div className={`t-body w-full text-muted ${page ? 'lg:text-[21px] lg:leading-[1.55]' : ''}`}>{body}</div>}
       {children && (
         <div
           className={`flex w-full flex-col items-center gap-4 ${

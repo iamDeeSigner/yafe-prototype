@@ -63,7 +63,7 @@ export default async function InsidersJoinPage({
           <h1 className="t-h1 text-ink">{INSIDERS_PRICE_LABEL}</h1>
           <ul className="flex flex-col gap-3">
             {perks.map((perk) => (
-              <li key={perk.title} className="flex items-start gap-3 t-small text-ink lg:text-[16px] lg:leading-[1.65]">
+              <li key={perk.title} className="flex items-start gap-3 t-small text-ink lg:text-[18px] lg:leading-[1.6]">
                 <span
                   aria-hidden="true"
                   className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-cobalt text-[11px] leading-none text-paper lg:mt-1"
