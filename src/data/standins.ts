@@ -67,7 +67,7 @@ export const standIns: StandIn[] = [
   {
     id: 'insiders',
     title: 'Joining Insiders',
-    now: 'Joining saves your details in this browser and takes you to the welcome page. No payment is taken, your Insider number is a sample, and invite links are shared but not tracked, so the invite credit can\'t be added yet.',
+    now: 'Joining saves your details in this browser and takes you to the welcome page. No payment is taken, your Insider code is made in this browser, and invites are only counted when a friend joins in the same browser, so the invite credit can\'t be added yet.',
     later: 'Paid membership through the payment provider, real Insider numbers, and invite credit tracked for both of you.',
     where: [
       { label: 'Join Insiders', href: '/insiders/join' },

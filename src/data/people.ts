@@ -15,7 +15,7 @@
 //
 // Rules for pages that use these:
 // - Every one is a stand-in. Where the copy names a person or calls the
-//   content sample, show the "Sample" label the Figma design shows.
+//   content fictional, show no label: /preview discloses it once for the site.
 // - Alt text describes the photo, never claims who the person is.
 // - Credits are kept here and listed on /preview.
 //
