@@ -1,6 +1,6 @@
 # YAFE site build · status
 
-**Last updated:** 2 December 2026. Not committed or deployed yet.
+**Last updated:** 2 December 2026. Committed (main, 39df42d) and **live at https://yafe-prototype.vercel.app** (deployed with the Vercel CLI from this Mac, fonts included).
 
 ## What changed (2 Dec)
 
@@ -24,7 +24,7 @@ Photos used: pexels_1, unsplash_3, pexels_2, pexels_15, burst_1, lummi_8, lummi_
 
 ## Open
 
-1. **Best Practices review** of Home, Shop and Product against the Notion library (asked for, not done yet).
+1. **Best Practices review** of everything designed and built, against all 837 rules of the Notion library (asked for, not done yet). Rules already fetched to the session scratchpad; refetch if gone.
 2. Halichops draws "1" as a plain stroke in all three faces ("Drop 01" reads close to "Drop OI"). No alternate glyph. Decide: accept, or set numbers in another face.
 3. Fonts are not in git, so a git-triggered Vercel build will fall back to Georgia/system fonts. Deploy with the CLI from this machine, or host the fonts privately.
 4. The 7 newer pieces (Kemi, Bisi, Funmi, Halima, Zainab, Ronke, Tolu) have images but no prices, so they're not in the shop yet.
